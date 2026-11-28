@@ -190,7 +190,30 @@
 
 <section class="sec cv" aria-labelledby="p3" data-world-section="studio">
   <div class="wrap">
-    <div class="proj-h"><span class="idx" aria-hidden="true">03</span><div><p class="eye">Studio <b>//</b> verification <b>//</b> visual system</p><h2 id="p3">Engineering</h2></div></div>
+    <div class="proj-h"><span class="idx" aria-hidden="true">03</span><div><p class="eye">Game <b>//</b> Rust <b>//</b> wgpu</p><h2 id="p3">Surto</h2></div></div>
+    <div class="proj-g">
+      <div>
+        <figure class="frame"><img src="assets/showcase/surto-outbreak.webp" width="960" height="540" loading="lazy" decoding="async" alt="Surto capture: downtown São Paulo seen from above, with muted brown and blue buildings. Two streets are filled with pink and red dots of infected people, and a counter of infected by stage sits in the corner."><figcaption><b>Development capture //</b> An outbreak spreading through a chunk of downtown São Paulo.</figcaption></figure>
+      </div>
+      <div>
+        <p class="thesis">A strategy game about outbreaks in real cities: on one shared world map, the Plague (the pathogen) and the Defense (the city) fight each other in PvP over every chunk of the map.</p>
+        <dl class="kv">
+          <dt>Status</dt><dd>In testing, a development build; Surto is a working title</dd>
+          <dt>Sim</dt><dd>Deterministic Rust core that runs on the players' devices, with the same result on x86-64, ARM64 and wasm</dd>
+          <dt>Client</dt><dd>Own Rust engine on wgpu, winit and egui, the same code on Windows and Android</dd>
+          <dt>World</dt><dd>World server on a Cloudflare Worker</dd>
+          <dt>Platforms</dt><dd>Windows (zip) and Android (APK or Google Play internal test)</dd>
+          <dt>Site</dt><dd>The game site and the install guide are in Portuguese</dd>
+        </dl>
+        <div class="acts"><a class="btn p" href="https://gmunaro.github.io/surto-jogo/" hreflang="pt-BR">Play Surto <span class="ar" aria-hidden="true">&#8594;</span></a><a class="btn ext" href="https://gmunaro.github.io/surto-jogo/instalar.html" hreflang="pt-BR">How to install</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cv" aria-labelledby="p4" data-world-section="studio">
+  <div class="wrap">
+    <div class="proj-h"><span class="idx" aria-hidden="true">04</span><div><p class="eye">Studio <b>//</b> verification <b>//</b> visual system</p><h2 id="p4">Engineering</h2></div></div>
     <figure class="frame"><a href="projects/engineering/"><img src="assets/banner-ptc.svg" width="1128" height="191" loading="lazy" decoding="async" alt="Praise The Code banner: orange rule, the modular praise.tc_ signature and the line Software, Tools, Games, São Paulo."></a></figure>
     <div class="cards c2" style="margin-top:22px">
       <article class="card cut"><p class="eye">Rule 01</p><h3>Deterministic cores</h3><p>Integer clocks and seeded generators: a fight replays identically on any device, and a seed rebuilds the same sound.</p></article>
