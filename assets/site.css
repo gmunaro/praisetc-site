@@ -1,24 +1,28 @@
 /* praisetc.com styles. One file, no build step, no webfont.
-   Three visual worlds: <html data-world="studio|dawnbringer|openstrut">. Home switches world on scroll
+   Four visual worlds: <html data-world="studio|dawnbringer|openstrut|surto">. Home switches world on scroll
    (site.js); case studies fix one. Theme follows the OS unless <html data-theme="dark|light"> is set
    by the inline head script or the toggle. A world change only swaps colours, never sizes or fonts,
    so it cannot shift layout. */
 :root{color-scheme:light dark;--bg:light-dark(#F3F3F0,#111214);--sf:light-dark(#FFFFFF,#1A1C20);--ln:light-dark(#DCDCD6,#2C3038);--fg:light-dark(#141518,#F3F4F6);--mu:light-dark(#5E636E,#8E95A2);--ac:light-dark(#C43A0A,#FF5A1F);--ac2:light-dark(#9A2D08,#FF8A5B);--bar:light-dark(#D9420D,#FF5A1F);--on:light-dark(#FFFFFF,#111214);--ln2:color-mix(in srgb,var(--fg) 22%,var(--bg));--tint:color-mix(in srgb,var(--ac) 10%,#0000);--sans:'Segoe UI',Inter,system-ui,sans-serif;--mono:'Cascadia Mono','JetBrains Mono',ui-monospace,Consolas,monospace;--disp:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--w:1200px;--g:20px;--cut:14px;--spring:cubic-bezier(.34,1.56,.64,1)}
 :root[data-world=dawnbringer]{--bg:light-dark(#F4EFE6,#0B0710);--sf:light-dark(#FCF9F2,#140E1F);--ln:light-dark(#D7CCBA,#2D1E3A);--fg:light-dark(#1B1221,#F2E3C6);--mu:light-dark(#5A4B63,#B39FA8);--ac:light-dark(#8F4F0A,#F5C05C);--ac2:light-dark(#6B3FA0,#C39BE8);--bar:light-dark(#A65E0E,#F5C05C);--on:light-dark(#FFFFFF,#0B0710)}
 :root[data-world=openstrut]{--bg:light-dark(#EEF3F8,#0B121C);--sf:light-dark(#FFFFFF,#111B29);--ln:light-dark(#C4D4E5,#22354E);--fg:light-dark(#0F1D2D,#EDF4FB);--mu:light-dark(#475E76,#92ABC6);--ac:light-dark(#0369A1,#38BDF8);--ac2:light-dark(#15803D,#22C55E);--bar:light-dark(#0284C7,#38BDF8);--on:light-dark(#FFFFFF,#09111B)}
+:root[data-world=surto]{--bg:light-dark(#EEF1EF,#0A1114);--sf:light-dark(#FFFFFF,#131E21);--ln:light-dark(#CCD6D3,#25363B);--fg:light-dark(#101B1E,#EAF0EE);--mu:light-dark(#4A5D60,#94A7A8);--ac:light-dark(#B5175A,#FF6FA5);--ac2:light-dark(#1B5E9E,#62AEEF);--bar:light-dark(#D42A6C,#ED4884);--on:light-dark(#FFFFFF,#0A1114)}
 :root[data-theme=dark]{color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}
 @supports not (color:light-dark(#000,#fff)){
 :root{--bg:#F3F3F0;--sf:#FFFFFF;--ln:#DCDCD6;--fg:#141518;--mu:#5E636E;--ac:#C43A0A;--ac2:#9A2D08;--bar:#D9420D;--on:#FFFFFF}
 :root[data-world=dawnbringer]{--bg:#F4EFE6;--sf:#FCF9F2;--ln:#D7CCBA;--fg:#1B1221;--mu:#5A4B63;--ac:#8F4F0A;--ac2:#6B3FA0;--bar:#A65E0E;--on:#FFFFFF}
 :root[data-world=openstrut]{--bg:#EEF3F8;--sf:#FFFFFF;--ln:#C4D4E5;--fg:#0F1D2D;--mu:#475E76;--ac:#0369A1;--ac2:#15803D;--bar:#0284C7;--on:#FFFFFF}
+:root[data-world=surto]{--bg:#EEF1EF;--sf:#FFFFFF;--ln:#CCD6D3;--fg:#101B1E;--mu:#4A5D60;--ac:#B5175A;--ac2:#1B5E9E;--bar:#D42A6C;--on:#FFFFFF}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]){--bg:#111214;--sf:#1A1C20;--ln:#2C3038;--fg:#F3F4F6;--mu:#8E95A2;--ac:#FF5A1F;--ac2:#FF8A5B;--bar:#FF5A1F;--on:#111214}
 :root[data-world=dawnbringer]:not([data-theme=light]){--bg:#0B0710;--sf:#140E1F;--ln:#2D1E3A;--fg:#F2E3C6;--mu:#B39FA8;--ac:#F5C05C;--ac2:#C39BE8;--bar:#F5C05C;--on:#0B0710}
-:root[data-world=openstrut]:not([data-theme=light]){--bg:#0B121C;--sf:#111B29;--ln:#22354E;--fg:#EDF4FB;--mu:#92ABC6;--ac:#38BDF8;--ac2:#22C55E;--bar:#38BDF8;--on:#09111B}}
+:root[data-world=openstrut]:not([data-theme=light]){--bg:#0B121C;--sf:#111B29;--ln:#22354E;--fg:#EDF4FB;--mu:#92ABC6;--ac:#38BDF8;--ac2:#22C55E;--bar:#38BDF8;--on:#09111B}
+:root[data-world=surto]:not([data-theme=light]){--bg:#0A1114;--sf:#131E21;--ln:#25363B;--fg:#EAF0EE;--mu:#94A7A8;--ac:#FF6FA5;--ac2:#62AEEF;--bar:#ED4884;--on:#0A1114}}
 :root[data-theme=dark]{--bg:#111214;--sf:#1A1C20;--ln:#2C3038;--fg:#F3F4F6;--mu:#8E95A2;--ac:#FF5A1F;--ac2:#FF8A5B;--bar:#FF5A1F;--on:#111214}
 :root[data-theme=dark][data-world=dawnbringer]{--bg:#0B0710;--sf:#140E1F;--ln:#2D1E3A;--fg:#F2E3C6;--mu:#B39FA8;--ac:#F5C05C;--ac2:#C39BE8;--bar:#F5C05C;--on:#0B0710}
-:root[data-theme=dark][data-world=openstrut]{--bg:#0B121C;--sf:#111B29;--ln:#22354E;--fg:#EDF4FB;--mu:#92ABC6;--ac:#38BDF8;--ac2:#22C55E;--bar:#38BDF8;--on:#09111B}}
+:root[data-theme=dark][data-world=openstrut]{--bg:#0B121C;--sf:#111B29;--ln:#22354E;--fg:#EDF4FB;--mu:#92ABC6;--ac:#38BDF8;--ac2:#22C55E;--bar:#38BDF8;--on:#09111B}
+:root[data-theme=dark][data-world=surto]{--bg:#0A1114;--sf:#131E21;--ln:#25363B;--fg:#EAF0EE;--mu:#94A7A8;--ac:#FF6FA5;--ac2:#62AEEF;--bar:#ED4884;--on:#0A1114}}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:84px}
@@ -52,8 +56,9 @@ button{font:inherit;color:inherit}
 .atmo .a-st{background:radial-gradient(circle at 1px 1px,var(--ln2) 1px,#0000 1.4px) 0 0/24px 24px;mask:linear-gradient(180deg,#000,#0000 75%)}
 .atmo .a-db{background:radial-gradient(60% 50% at 12% -6%,color-mix(in srgb,var(--ac) 17%,#0000),#0000 72%),radial-gradient(45% 42% at 102% 18%,color-mix(in srgb,var(--ac2) 13%,#0000),#0000 72%)}
 .atmo .a-os{--gl:color-mix(in srgb,var(--fg) 6%,#0000);--gm:color-mix(in srgb,var(--ac) 11%,#0000);background:linear-gradient(var(--gm) 1px,#0000 1px) 0 0/120px 120px,linear-gradient(90deg,var(--gm) 1px,#0000 1px) 0 0/120px 120px,linear-gradient(var(--gl) 1px,#0000 1px) 0 0/24px 24px,linear-gradient(90deg,var(--gl) 1px,#0000 1px) 0 0/24px 24px;mask:radial-gradient(120% 90% at 50% 0,#000 30%,#0000 85%)}
+.atmo .a-su{--gl:color-mix(in srgb,var(--fg) 6%,#0000);background:linear-gradient(var(--gl) 2px,#0000 2px) 0 0/112px 112px,linear-gradient(90deg,var(--gl) 2px,#0000 2px) 0 0/168px 112px;mask:linear-gradient(180deg,#000,#0000 78%)}.atmo .a-su::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 2px 2px,color-mix(in srgb,var(--ac) 50%,#0000) 1.3px,#0000 1.9px) 0 0/16px 16px;mask:radial-gradient(58% 52% at 96% -6%,#000 10%,#0000 78%)}
 :root:not([data-world]) .a-st,[data-world=studio] .a-st{opacity:.6}
-[data-world=dawnbringer] .a-db,[data-world=openstrut] .a-os{opacity:1}
+[data-world=dawnbringer] .a-db,[data-world=openstrut] .a-os,[data-world=surto] .a-su{opacity:1}
 
 /* Nav, world pill, reading progress */
 .nav{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,#0000);border-bottom:1px solid var(--ln);backdrop-filter:blur(8px)}

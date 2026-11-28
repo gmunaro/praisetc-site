@@ -7,7 +7,7 @@
   const theme = () => R.dataset.theme || (mq.matches ? 'dark' : 'light');
   // Calls fn(visible) whenever el enters or leaves the viewport.
   const onView = (el, fn, opt) => (self.IntersectionObserver ? new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting)), opt).observe(el) : fn(true));
-  const WB = { studio: ['#111214', '#F3F3F0'], dawnbringer: ['#0B0710', '#F4EFE6'], openstrut: ['#0B121C', '#EEF3F8'] };
+  const WB = { studio: ['#111214', '#F3F3F0'], dawnbringer: ['#0B0710', '#F4EFE6'], openstrut: ['#0B121C', '#EEF3F8'], surto: ['#0A1114', '#EEF1EF'] };
 
   // Theme toggle and browser chrome colour. The inline head script applied a saved theme before first paint.
   const paint = () => {
