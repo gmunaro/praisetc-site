@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-world="surto" data-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ptc-theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Surto case study: deterministic outbreak simulation, device sessions and an own Rust engine | Praise The Code</title>
+<meta name="description" content="How Surto is built: an integer-only Rust simulation with the same hash on x86-64, ARM64 and wasm, sessions between the players' devices, a world server on a Cloudflare Worker and an own engine on wgpu.">
+<link rel="canonical" href="https://praisetc.com/projects/surto/">
+<meta name="theme-color" content="#0A1114" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF1EF" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Praise The Code">
+<meta property="og:title" content="Surto case study">
+<meta property="og:description" content="A strategy game about outbreaks in real cities: deterministic Rust simulation, sessions between devices checked by hash, a world server on a Cloudflare Worker and an own engine on wgpu.">
+<meta property="og:url" content="https://praisetc.com/projects/surto/">
+<meta property="og:image" content="https://praisetc.com/assets/showcase/surto-outbreak.webp">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="540">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<div class="atmo" aria-hidden="true"><i class="a-st"></i><i class="a-db"></i><i class="a-os"></i><i class="a-su"></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><span class="prog" aria-hidden="true"></span><div class="wrap">
+  <a class="brand" href="../../" aria-label="Praise The Code, overview"><img class="theme-dark" src="../../assets/mark-dark.svg" width="32" height="32" alt="ptc_ mark"><img class="theme-light" src="../../assets/mark-light.svg" width="32" height="32" alt="ptc_ mark"><span>Praise The Code</span></a>
+  <nav class="links" aria-label="Main"><a href="../../">Overview</a><a href="../dawnbringer/">Dawnbringer</a><a href="../openstrut/">OpenStrut</a><a href="./" aria-current="page">Surto</a><a href="../engineering/">Engineering</a></nav>
+  <span class="world-pill"><i aria-hidden="true"></i><span class="sr">Visual world: </span><span>SURTO</span></span>
+  <button class="tog" type="button" aria-pressed="false"><i aria-hidden="true"></i>Dark</button>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../">praisetc.com</a></li><li>Projects</li><li aria-current="page">Surto</li></ol></nav>
+    <div class="hero-g">
+      <div class="rule">
+        <p class="eye">Case study 03 <b>//</b> game engineering <b>//</b> Rust</p>
+        <h1>Surto<span>_</span></h1>
+        <p class="lead">A real-time strategy game about outbreaks in real cities. On one shared world map, the Plague spreads a pathogen and the Defense holds the city, with every resident simulated.</p>
+        <ul class="chips" aria-label="Status">
+          <li><b>In testing</b> Development build</li>
+          <li><b>Surto</b> Working title</li>
+          <li>Rust core, own engine</li>
+          <li>Windows + Android</li>
+        </ul>
+        <div class="acts"><a class="btn p" href="#game">Read the case study <span class="ar" aria-hidden="true">&#8595;</span></a><a class="btn ext" href="https://gmunaro.github.io/surto-jogo/" hreflang="pt-BR">Game site</a><a class="btn ext" href="https://gmunaro.github.io/surto-jogo/instalar.html" hreflang="pt-BR">Install guide</a></div>
+      </div>
+      <aside class="card cut" aria-label="Build status">
+        <p class="eye">Build status</p>
+        <ul class="rows">
+          <li><span>Status</span><span class="v">In testing, a development build</span></li>
+          <li><span>Name</span><span class="v">Surto is a working title</span></li>
+          <li><span>Windows</span><span class="v">Windows 10 or 11, 64-bit, as a zip</span></li>
+          <li><span>Android</span><span class="v">Android 8 or newer, arm64: Google Play internal test or a direct APK</span></li>
+          <li><span>Players</span><span class="v">No ads, no account, no purchases</span></li>
+          <li><span>Site</span><span class="v">The game site and the install guide are in Portuguese</span></li>
+        </ul>
+      </aside>
+    </div>
+    <figure class="frame" style="margin-top:clamp(30px,4.5vw,52px)">
+      <img src="../../assets/showcase/surto-outbreak.webp" width="960" height="540" fetchpriority="high" decoding="async" alt="Surto capture: downtown São Paulo seen from above, with muted brown and blue buildings. Two streets are filled with pink and red dots of infected people, and a counter of infected by stage sits in the corner.">
+      <figcaption><b>Development capture //</b> An outbreak spreading through a chunk of downtown São Paulo. The game text is in Portuguese.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec cv" id="game" aria-labelledby="h-game">
+  <div class="wrap">
+    <div class="sh"><p class="num">01 // The game</p><h2 id="h-game">One world map of real cities</h2><p class="lead">There is no room and no queue. A player picks a place in the world and a side, and plays with whoever is there.</p></div>
+    <div class="proj-g">
+      <figure class="frame">
+        <button class="zoom" type="button" data-zoom data-cap="The world map on a PC screen. The grid of chunks carries a marker for the player's own position, the legend lists the chunk states (intact, in dispute, fallen, protected, frozen) and the panel on the right picks Plague or Defense and enters the chunk.">
+          <img src="../../assets/showcase/surto-world-map.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The Surto world map on a PC screen: a grid of grey chunks with a marker for the player's position, a legend of chunk states along the bottom and a panel on the right with the Plague and Defense buttons, the list of active fronts and the button to enter the chunk.">
+        </button>
+        <figcaption><b>World map //</b> One grid of chunks for every player. Select the capture to enlarge it.</figcaption>
+      </figure>
+      <div>
+        <p class="thesis">The world is divided into chunks. A chunk is a piece of a city with a cap on buildings and on simulated people, and it is the unit of simulation, of session and of saved state.</p>
+        <dl class="kv">
+          <dt>Intact</dt><dd>No outbreak has started there</dd>
+          <dt>In dispute</dt><dd>An outbreak is running, and players can join a side</dd>
+          <dt>Fallen</dt><dd>The Plague won the last dispute and holds the chunk</dd>
+          <dt>Protected</dt><dd>The Defense won the last dispute and holds the chunk</dd>
+          <dt>Frozen</dt><dd>Far from every player: the state waits on the server and continues from the same point</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="cards c4" style="margin-top:20px">
+      <article class="card"><p class="eye">Cities</p><h3>Real city, counted people</h3><p>The map comes from open data and the density is the real one. Each resident of a chunk is one simulated person with a home, an occupation and a daily routine.</p></article>
+      <article class="card"><p class="eye">Sides</p><h3>Plague against Defense</h3><p>The Plague spreads the infection and the Defense tries to save the city. Entering a place where the other side already has players is PvP at once.</p></article>
+      <article class="card"><p class="eye">Rule since 2026-11-28</p><h3>Open map</h3><p>The first dispute of any intact chunk opens at any hour, on any day, with any pathogen. Balance is meant to come from the players' control tools, still in design, and not from limiting when or where a dispute opens.</p></article>
+      <article class="card"><p class="eye">Camera</p><h3>Continuous world</h3><p>The player sees no chunk border and no loading screen. Only what is near a player is simulated and drawn: that player's chunk and the neighbours the camera reaches.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec cv" id="dispute" aria-labelledby="h-disp">
+  <div class="wrap">
+    <div class="sh"><p class="num">02 // A dispute</p><h2 id="h-disp">How a dispute works</h2><p class="lead">A dispute is one outbreak in one chunk, from its start until a side wins. The disease is data, and each pathogen changes what an infected person does.</p></div>
+    <div class="tabs" role="tablist" aria-label="Dispute captures">
+      <button type="button" role="tab" id="t-d1" aria-controls="p-d1" aria-selected="true">The horde</button>
+      <button type="button" role="tab" id="t-d2" aria-controls="p-d2" aria-selected="false" tabindex="-1">Building section</button>
+    </div>
+    <figure class="frame">
+      <div id="p-d1" role="tabpanel" aria-labelledby="t-d1">
+        <img src="../../assets/showcase/surto-horde.webp" width="960" height="540" loading="lazy" decoding="async" alt="Close view of a street corner between brown and blue buildings, filled with red and pink figures: the horde advances along the street.">
+      </div>
+      <div id="p-d2" role="tabpanel" aria-labelledby="t-d2" hidden>
+        <img src="../../assets/showcase/surto-building.webp" width="960" height="540" loading="lazy" decoding="async" alt="A residential building selected with a bright outline, and its section panel on the right: 2 floors, 92 apartments, 120 residents and the grid of apartments by number of residents.">
+      </div>
+      <figcaption><b>Development captures //</b> The horde on a corner of downtown São Paulo, and the section of one building with its floors, apartments and residents.</figcaption>
+    </figure>
+    <div class="cards c3" style="margin-top:20px">
+      <article class="card"><p class="eye">Contagion</p><h3>Compartments</h3><p>The simulation never measures the distance between two people. It groups them into compartments (apartment, floor corridor, common area, workplace, street segment, vehicle) and computes contagion per compartment.</p></article>
+      <article class="card"><p class="eye">Pathogen</p><h3>A data file</h3><p>A pathogen lists its transmission routes (air, contact, water, food or bite), its course and its stages. No pathogen carries the name of a real disease.</p></article>
+      <article class="card"><p class="eye">Stage</p><h3>Profile per stage</h3><p>Each stage has an infected profile, a duration and the chance of moving to each next stage, so one pathogen can affect people in different ways and change over time.</p></article>
+    </div>
+    <div class="card" style="padding:0;overflow-x:auto;margin-top:14px">
+      <table class="cmp perf">
+        <caption class="sr">The five named infected profiles</caption>
+        <thead><tr><th scope="col">Infected profile</th><th scope="col">What the infected does</th><th scope="col">What it presses on the Defense</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Asymptomatic</th><td>Keeps the routine and infects with no sign</td><td>Sweeps: the outbreak grows unseen</td></tr>
+          <tr><th scope="row">Bedridden</th><td>Stays home and needs care</td><td>Hospitals and staff shortage</td></tr>
+          <tr><th scope="row">Wanderer</th><td>Drops the routine and walks with no aim, infectious</td><td>Contagion on the street and blocked roads</td></tr>
+          <tr><th scope="row">Aggressive</th><td>Stays alive, attacks whoever is near and can be treated</td><td>Containment without killing, hospitals</td></tr>
+          <tr><th scope="row">Zombie</th><td>Has no way back, hunts people and transmits by bite</td><td>Barriers, containment forces and routes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards c3" style="margin-top:14px">
+      <article class="card cut"><p class="eye">Tools // Plague</p><h3>Spread and mutate</h3><ul class="dots"><li>Picks the origin of the outbreak and marks targets for the horde.</li><li>Buys mutations with mutation points; they change the stages of the pathogen.</li><li>Instincts act at once, cost mutation points and have a cooldown: call, frenzy, seed and wave.</li></ul></article>
+      <article class="card cut"><p class="eye">Tools // Defense</p><h3>Hold the city</h3><ul class="dots"><li>Decides isolation, testing, hospitals and barriers, and sends sweep teams into buildings.</li><li>Sees as infected only who shows a sign or has been tested.</li><li>Researches the vaccine. There is no cure: research progress is the clock of the dispute.</li></ul></article>
+      <article class="card cut"><p class="eye">The city // cascades</p><h3>Four systems that fail</h3><ul class="dots"><li>Power, water, food and logistics all depend on people at their posts.</li><li>With no power, lifts and pumps stop and residents cross on the stairs.</li><li>With no food, the pantry of an apartment runs out in days and people break isolation.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec cv" id="stack" aria-labelledby="h-stack">
+  <div class="wrap">
+    <div class="sh"><p class="num">03 // Stack</p><h2 id="h-stack">One Rust workspace around the core</h2><p class="lead">The simulation is separate from the screen, the network and the server. Select a node to read its role.</p></div>
+    <div class="orbit" data-orbit>
+      <div class="orbit-wrap"><div class="orbit-stage">
+        <div class="orb-ring r1">
+          <span class="orb-arm" style="--a:-120deg"><button class="orb" type="button" data-k="02" data-icon="vertex" data-name="wgpu · winit" data-sub="Own engine" data-d="The client is an own Rust engine on wgpu, winit and egui: the same code on Windows and on Android.">02</button></span>
+          <span class="orb-arm" style="--a:-8deg"><button class="orb" type="button" data-k="03" data-icon="mesh" data-name="WebRTC" data-sub="Device session" data-d="The devices in a chunk connect to each other, run the commands in turns on the same step and sign the hash of the state.">03</button></span>
+          <span class="orb-arm" style="--a:130deg"><button class="orb" type="button" data-k="04" data-icon="db" data-name="Worker · wasm" data-sub="World server" data-d="A Cloudflare Worker keeps the directory of chunks, the saved states and the auditor, which is the same simulation compiled to wasm.">04</button></span>
+        </div>
+        <div class="orb-ring r2">
+          <span class="orb-arm" style="--a:-35deg"><button class="orb" type="button" data-k="05" data-icon="layers" data-name="Open data" data-sub="City packages" data-d="A map generator converts open building, street and population data into the binary package of each chunk.">05</button></span>
+          <span class="orb-arm" style="--a:85deg"><button class="orb" type="button" data-k="06" data-icon="loop" data-name="Bots" data-sub="Both sides" data-d="Automatic Plague and Defense players issue the same commands as a person. They play in the tests and for the side with no player.">06</button></span>
+          <span class="orb-arm" style="--a:205deg"><button class="orb" type="button" data-k="07" data-icon="shell" data-name="CLI" data-sub="Headless runner" data-d="A command-line tool runs a chunk with no screen. It is the test tool and the auditor that the server runs.">07</button></span>
+        </div>
+        <button class="orb-hub" type="button" data-k="01" data-icon="cube" data-name="Rust" data-sub="Simulation core" data-d="One crate simulates a chunk: people, buildings, disease, networks, entity AI and rules. It imports nothing from the engine.">01 Rust</button>
+        <button class="orb-tog" type="button" aria-pressed="false" aria-label="Pause the orbit">Pause</button>
+      </div></div>
+      <div class="orbit-panel">
+        <p class="eye">Surto stack <b>//</b> 7 parts</p>
+        <div class="orb-chips" role="group" aria-label="Surto stack nodes" style="--rows:4"></div>
+        <p class="const-out" aria-live="polite"><b data-o="t">01 // Rust // Simulation core</b><span data-o="d">One crate simulates a chunk: people, buildings, disease, networks, entity AI and rules. It imports nothing from the engine.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cv" id="simulation" aria-labelledby="h-sim">
+  <div class="wrap">
+    <div class="sh"><p class="num">04 // Deterministic simulation</p><h2 id="h-sim">The same result on every device</h2><p class="lead">The same initial state, the same package and the same list of commands produce the same state on x86-64, ARM64 and wasm. The PvP depends on it.</p></div>
+    <div class="cards c3">
+      <article class="card"><p class="eye">State</p><h3>Integers, no floats</h3><p>The state uses integers and fixed point, with no floating point, and no iteration depends on the order of a hash map.</p></article>
+      <article class="card"><p class="eye">Randomness</p><h3>Seeded draws</h3><p>Every draw comes out of <code>mix(seed, ...)</code>. The generator is seeded, so a replay draws the same numbers.</p></article>
+      <article class="card"><p class="eye">Input</p><h3>Commands and replay</h3><p>Each action of a player, a bot or the server is a command with the step in which it happens. An initial state plus a list of commands is the replay, and the replay is the proof the server checks.</p></article>
+      <article class="card"><p class="eye">Saved state</p><h3>Save and continue</h3><p>The whole state of a chunk becomes one file. Loading it and continuing gives the same result as never stopping, also when the file was saved on another architecture.</p></article>
+      <article class="card"><p class="eye">Output</p><h3>Events, not side effects</h3><p>The core emits events such as infection, death, power cut and rescue. The screen reads them to draw effects and play sound, and no effect changes the state.</p></article>
+      <article class="card"><p class="eye">Memory</p><h3>Data in columns</h3><p>People are kept as one vector per field, not as one object per person, and only people on the street have a position on the map.</p></article>
+    </div>
+    <dl class="kv">
+      <dt>Chunk cap</dt><dd>135 thousand simulated people. Every device in a chunk simulates the whole chunk, so the cap is what the weakest accepted device can run</dd>
+      <dt>PC target</dt><dd>500 thousand people in a chunk at 10 steps per second or more. Measured with the entity AI on, and again with the disease on; it passed both times</dd>
+      <dt>Entity AI</dt><dd>Each entity thinks every N steps, in staggered turns. Crowds follow shared flow fields, one per destination, in place of one route per person</dd>
+      <dt>Detail</dt><dd>Whoever is near a threat thinks more often. The camera never enters that rule, because each player looks at a different place and all must get the same result</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="sec cv" id="network" aria-labelledby="h-net">
+  <div class="wrap">
+    <div class="sh"><p class="num">05 // Network and world</p><h2 id="h-net">The devices simulate, the server keeps</h2><p class="lead">The server does not simulate the game in real time. The devices of the players in a chunk simulate it, check each other and hand the state to the server.</p></div>
+    <dl class="kv" style="margin-top:0">
+      <dt>01 Entry</dt><dd>The server hands over the package of the chunk, the last saved state, the commands since that state and the list of who is there</dd>
+      <dt>02 Connection</dt><dd>The devices connect to each other directly over WebRTC, and the server only introduces them. A pair that does not connect in 5 s plays through the room of the server</dd>
+      <dt>03 Turns</dt><dd>Commands are grouped into short turns and run a few turns ahead, on the same step on every device</dd>
+      <dt>04 Check</dt><dd>Every N steps, each device signs the hash of its state and sends it to the others and to the server</dd>
+      <dt>05 Save</dt><dd>A device sends the state and the turns. The server compares the hash of the file with the hashes the members signed, and stores it</dd>
+    </dl>
+    <div class="card" style="padding:0;overflow-x:auto">
+      <table class="cmp perf">
+        <caption class="sr">What the hash check proves and what it does not</caption>
+        <thead><tr><th scope="col">Situation</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">All hashes are equal</th><td>The state is accepted</td></tr>
+          <tr><th scope="row">The hashes differ</th><td>The server replays the stretch from the last saved state with the signed commands, and its result stands. Whoever diverged is flagged</td></tr>
+          <tr><th scope="row">Two players lie together</th><td>Only the audit catches it: the server redoes a random share of the accepted stretches</td></tr>
+          <tr><th scope="row">A player alone in a chunk</th><td>There is nobody to compare with, so the server audits by draw at a higher rate</td></tr>
+          <tr><th scope="row">A tampered client reads hidden information</th><td>Nothing detects it. Each device holds the whole state in memory</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards c3" style="margin-top:14px">
+      <article class="card"><p class="eye">Cloudflare Worker</p><h3>World server</h3><p>One Durable Object per chunk keeps its state and introduces the devices. The server receives only the saves, every 1,800 steps (30 minutes of game time) and on exit, so its cost grows with the saves and not with the commands.</p></article>
+      <article class="card"><p class="eye">Chunks</p><h3>Freeze and continue</h3><p>A chunk far from every player is frozen with its state on the server. A horde that crosses a border becomes a server command for the neighbour chunk, and waits in a queue while that chunk is frozen.</p></article>
+      <article class="card"><p class="eye">Identity</p><h3>A key per device</h3><p>The key is created on the first run, with no sign-up, and signs each command of the player. The first base starts where the player is; the server stores the chunk of the base, never the coordinates.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec cv" id="engine" aria-labelledby="h-eng">
+  <div class="wrap">
+    <div class="sh"><p class="num">06 // Engine</p><h2 id="h-eng">An own engine in Rust</h2><p class="lead">The client is written on wgpu, winit and egui, and the same code runs on Windows and on Android.</p></div>
+    <figure class="frame">
+      <img src="../../assets/showcase/surto-five-chunks.webp" width="960" height="540" loading="lazy" decoding="async" alt="Five neighbouring chunks of São Paulo seen from far above, drawn together as one continuous piece of the city with avenues, rail lines and thousands of small brown and blue buildings.">
+      <figcaption><b>Development capture //</b> Five neighbouring chunks drawn at once: for the player, the city is continuous.</figcaption>
+    </figure>
+    <div class="cards c4" style="margin-top:20px">
+      <article class="card"><p class="eye">Architecture</p><h3>One client</h3><p>The engine links the simulation, the street drawing and the WebRTC session directly in Rust, with no bridge between languages.</p></article>
+      <article class="card"><p class="eye">Measured first</p><h3>1.9 times the FPS at ×1</h3><p>The engine replaced a Godot client. Alternated on the same GPU of an idle PC, a wgpu prototype drew the same dispute in a São Paulo chunk of 68 thousand people at 1.9 times the average FPS of the Godot client at ×1 and 2.6 times at ×36, with the worst 1% tied. The prototype had no interface or effects.</p></article>
+      <article class="card"><p class="eye">Streets</p><h3>Points, then particles</h3><p>At low speed, each person on the street is a point that walks its real path. Too fast to read, each street segment shows particles in the same number as the people walking on it.</p></article>
+      <article class="card"><p class="eye">Effects</p><h3>Glow is an event</h3><p>Chain contagion, a blackout and a vaccine milestone are drawn from events of the core. Buildings, ground and streets stay matte, so a saturated colour always means game state.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec cv" id="data" aria-labelledby="h-data">
+  <div class="wrap">
+    <div class="sh"><p class="num">07 // City data</p><h2 id="h-data">São Paulo from open data</h2><p class="lead">A map generator turns open data into one binary package per chunk. Every device in a chunk uses the same file and checks its hash.</p></div>
+    <div class="proj-g">
+      <figure class="frame">
+        <img src="../../assets/showcase/surto-chunk.webp" width="960" height="540" loading="lazy" decoding="async" alt="A whole chunk of downtown São Paulo seen from above before the outbreak: avenues, viaducts and buildings in muted colours that show the use of each one.">
+        <figcaption><b>Development capture //</b> One chunk of downtown São Paulo. The colour of a building shows its use.</figcaption>
+      </figure>
+      <div>
+        <p class="thesis">The density is the real one, so what varies is the area of a chunk. The game never reduces the population to fit.</p>
+        <dl class="kv">
+          <dt>Downtown</dt><dd>Chunks of 4.5 km² with 54 to 133 thousand people</dd>
+          <dt>Buildings</dt><dd>Outline, height, floors and a use: housing, work, market, hospital or infrastructure</dd>
+          <dt>Housing</dt><dd>Floors, apartments and a corridor per floor, linked by stairs and a lift that needs power</dd>
+          <dt>Version</dt><dd>Each package records the version of the data it used</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow-x:auto;margin-top:20px">
+      <table class="cmp perf">
+        <caption class="sr">Data sources of the map generator</caption>
+        <thead><tr><th scope="col">Data</th><th scope="col">Source</th><th scope="col">Licence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Buildings, streets and street names</th><td>Overture Maps</td><td>ODbL on the buildings and transportation themes (© OpenStreetMap contributors, Overture Maps Foundation)</td></tr>
+          <tr><th scope="row">Population</th><td>WorldPop Global 2015-2030, a grid of 100 m cells</td><td>CC BY 4.0</td></tr>
+          <tr><th scope="row">Power and water networks</th><td>Generated from the streets and the demand of the buildings, with a fixed seed per chunk</td><td>Not in open data in a useful form</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards c2" style="margin-top:14px">
+      <article class="card"><p class="eye">Population</p><h3>From the grid to the apartment</h3><p>The generator sums the population of each grid cell and spreads it over the housing of that cell in proportion to built area, the outline times the floors. The people of a chunk add up to the grid total for the same area.</p></article>
+      <article class="card"><p class="eye">Limits</p><h3>What the data does not say</h3><p>The grid is a model estimate from censuses, not a count per building, and it counts residents, the population at night. Jobs per building do not exist in open data: they are estimated from the use and the area of each building.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec cv" id="gates" aria-labelledby="h-gates">
+  <div class="wrap">
+    <div class="sh"><p class="num">08 // Test gates</p><h2 id="h-gates">Gates P0 to P10</h2><p class="lead">A gate is a test command that passes or fails. Each one proves one property, and a change to the simulation is done only when P0 and P2 pass.</p></div>
+    <div class="card" style="padding:0;overflow-x:auto">
+      <table class="cmp perf">
+        <caption class="sr">Test gates of Surto and what each one proves</caption>
+        <thead><tr><th scope="col">Gate</th><th scope="col">Family</th><th scope="col">What it proves</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">P0</th><td>Code</td><td>Formatting, lints as errors and the unit tests, which include the SIR curve</td></tr>
+          <tr><th scope="row">P1</th><td>Invariants</td><td>People alive plus dead, food, paths and the accounts of the disease hold at every step, under random commands, with one pathogen per case</td></tr>
+          <tr><th scope="row">P2</th><td>Determinism</td><td>The hash of the state is the same on x86-64, ARM64 and wasm, and matches the recorded one</td></tr>
+          <tr><th scope="row">P3</th><td>Speed</td><td>Steps per second with the AI and the disease on, at 100 thousand and 500 thousand people and on São Paulo chunks, native and wasm, against the recorded numbers</td></tr>
+          <tr><th scope="row">P4</th><td>Balance</td><td>Series of disputes with no screen, one per test pathogen, on a synthetic city and on dense, medium and sparse São Paulo chunks. It fails if a side never wins</td></tr>
+          <tr><th scope="row">P5</th><td>Engine</td><td>The lints and tests of the engine, then a script of camera poses whose captures are compared with recorded ones, with the FPS of each pose</td></tr>
+          <tr><th scope="row">P7</th><td>Android</td><td>The APK build, with no device, is the mandatory Android gate. The run on a phone is optional: same script, hash equal to the PC run, replays checked on the PC</td></tr>
+          <tr><th scope="row">P8</th><td>Save and load</td><td>Saving in the middle of a dispute, loading and continuing gives the hash of a run that never stopped, on the three architectures and with the file of one loaded on another</td></tr>
+          <tr><th scope="row">P9</th><td>Session</td><td>2 to 8 devices with no screen on a simulated network (delay, loss, a coordinator that drops, devices that drop and return or join midway) and over real WebRTC. The hash is the same on all of them and in the replay of the founder</td></tr>
+          <tr><th scope="row">P10</th><td>Cheating</td><td>A device that alters the state or sends a false hash, two devices in collusion, and a chunk that freezes and continues from the same point, on the simulated network and with real processes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>No P6.</b> It belonged to the web version of the engine, which was discontinued on 2026-11-24. The wasm build of the simulation stays in P2 and P8, because the world server runs it.</p>
+  </div>
+</section>
+
+<section class="sec cv" id="platforms" aria-labelledby="h-plat">
+  <div class="wrap">
+    <div class="sh"><p class="num">09 // Platforms</p><h2 id="h-plat">Platforms and install</h2><p class="lead">Surto is in testing, as a development build for Windows and Android. The name is a working title.</p></div>
+    <div class="proj-g">
+      <div>
+        <dl class="kv" style="margin-top:0">
+          <dt>Windows</dt><dd>Windows 10 or 11, 64-bit, with a graphics card that runs Vulkan or DirectX 12. A zip with the game</dd>
+          <dt>Android</dt><dd>Android 8 or newer on a 64-bit phone (arm64). A Google Play internal test, by invitation, or the direct APK; one updates the other</dd>
+          <dt>Internet</dt><dd>Required. The game enters the world map of the server, and the server accepts only the current version</dd>
+          <dt>First run</dt><dd>The game opens on the world map. On Android it asks for the location, approximate or precise, to open the map where the player is; denying it also works</dd>
+          <dt>Not today</dt><dd>macOS, iOS, Linux and the browser have no version</dd>
+          <dt>Players</dt><dd>No ads, no account, no purchases</dd>
+        </dl>
+        <div class="acts"><a class="btn p ext" href="https://gmunaro.github.io/surto-jogo/" hreflang="pt-BR">Game site</a><a class="btn ext" href="https://gmunaro.github.io/surto-jogo/instalar.html" hreflang="pt-BR">Install guide</a></div>
+        <p class="note"><b>In Portuguese.</b> The game site, with the downloads, and the install guide are written in Brazilian Portuguese.</p>
+      </div>
+      <figure class="frame" style="max-width:332px;justify-self:center">
+        <img src="../../assets/showcase/surto-world-map-phone.webp" width="540" height="1200" loading="lazy" decoding="async" alt="The same world map on a phone held upright: the grid of chunks on top and, below it, the panel with the Plague and Defense buttons and the button to enter the chunk.">
+        <figcaption><b>Android //</b> The world map on a phone, from the same engine code.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Next project" style="padding:0">
+  <div class="wrap next"><span class="eye" style="margin:0">Case study 04</span><a class="big" href="../engineering/">Next: Engineering craft <span aria-hidden="true">&#8594;</span></a></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span lang="pt-BR">PRAISE THE CODE, estúdio independente de software e jogos em São Paulo. CNPJ 58.830.051/0001-20.</span>
+  <span class="co"><a href="mailto:contato@praisetc.com">contato@praisetc.com</a> · 23°33'S 46°38'W</span>
+</div></footer>
+</body>
+</html>
