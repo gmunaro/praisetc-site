@@ -542,4 +542,33 @@
     d.body.append(dlg);
     dlg.showModal();
   }));
+
+  // Visit and link-click counter, first party (pulse.praisetc.com), shared with the studio's other
+  // sites. No cookie, no stored id, no IP kept; HTTPS only, so local previews send nothing.
+  if (location.protocol == 'https:' && navigator.sendBeacon) {
+    const q = new URLSearchParams(location.search);
+    const base = {
+      page: location.pathname, lang: R.lang, ref: d.referrer,
+      utm_source: q.get('utm_source') || q.get('s') || '', utm_medium: q.get('utm_medium') || q.get('m') || '',
+      utm_campaign: q.get('utm_campaign') || q.get('c') || '', who: q.get('who') || q.get('w') || '',
+    };
+    const send = extra => { try { navigator.sendBeacon('https://pulse.praisetc.com/e', new Blob([JSON.stringify({ ...base, ...extra })], { type: 'text/plain' })); } catch {} };
+    // A short name for a link: own pages by section, known sites by name, the rest by host.
+    const name = a => {
+      if (a.protocol == 'mailto:') return 'email';
+      if (!/^https?:$/.test(a.protocol)) return null;
+      const h = a.hostname.replace(/^www\./, ''), p = a.pathname;
+      if (h == location.hostname.replace(/^www\./, '')) { const m = p.match(/\/projects\/([a-z0-9-]+)/); return m && m[1] != location.pathname.match(/\/projects\/([a-z0-9-]+)/)?.[1] ? 'nav_' + m[1] : null; }
+      if (h == 'gmunaro.github.io') return (p.split('/')[1] || 'pages') + '_app';
+      if (h == 'dawnbringergame.com') return 'dawnbringer' + (p.length > 1 ? '_' + p.replace(/\//g, '') : '');
+      return h.split('.').slice(-2, -1)[0] || h;
+    };
+    send({ kind: 'pageview' });
+    d.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('[data-demo]');
+      if (b && e.isTrusted) return send({ kind: 'click', target: 'demo_' + (b.dataset.label || b.textContent).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') });
+      const a = e.target.closest && e.target.closest('a[href]'), t = a && name(a);
+      if (t) send({ kind: 'click', target: t });
+    }, true);
+  }
 })();
