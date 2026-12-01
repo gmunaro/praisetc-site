@@ -1,0 +1,12 @@
+{
+  "name": "praisetc-site",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.2",
+  "scripts": {
+    "qr": "bun tools/qr.mjs"
+  },
+  "devDependencies": {
+    "uqr": "0.1.3"
+  }
+}

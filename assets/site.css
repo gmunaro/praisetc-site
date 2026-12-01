@@ -532,3 +532,15 @@ dialog.lb .x{position:fixed;top:12px;right:12px;font:12px/1 var(--mono);padding:
 }
 dialog.lb figcaption{position:sticky;left:0;max-width:min(90ch,calc(100vw - 24px))}
 @media (pointer:coarse){.foot .co a{display:inline-block;padding-block:15px;margin-block:-15px}}
+/* QR beside links that open on a phone (tools/qr.mjs, site.js): mouse or trackpad only, never on a touch
+   screen. The QR grows out of the button; Reduce motion shows it without the scale. */
+.qr{display:none}
+@media (hover:hover) and (pointer:fine){.qr{display:inline-block;position:relative;align-self:center}}
+.qr-btn{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--ln2);background:#0000;color:var(--fg);cursor:pointer;transition:border-color .3s,color .3s}
+.qr-btn:hover,.qr.pin .qr-btn,.qr.peek .qr-btn{border-color:var(--ac);color:var(--ac)}
+.qr-icon{display:block;width:18px;height:18px}
+.qr-pop{position:absolute;z-index:30;left:calc(100% + 10px);top:50%;display:flex;flex-direction:column;align-items:center;gap:10px;width:min-content;padding:12px 12px 10px;background:var(--sf);border:1px solid var(--ln2);box-shadow:0 14px 34px rgb(0 0 0/.28);transform-origin:0 50%;transform:translateY(-50%) scale(.2);opacity:0;visibility:hidden;transition:transform .18s ease-out,opacity .12s ease-out,visibility 0s linear .18s}
+.qr-flip .qr-pop{left:auto;right:calc(100% + 10px);transform-origin:100% 50%}
+.qr:not(.shut):hover .qr-pop,.qr.peek .qr-pop,.qr.pin .qr-pop{transform:translateY(-50%) scale(1);opacity:1;visibility:visible;transition-delay:0s}
+.qr-code{display:block;max-width:none}
+.qr-cap{font:11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu);text-align:center}
