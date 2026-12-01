@@ -17,4 +17,5 @@ Static portfolio and company site of PRAISE THE CODE, published by GitHub Pages 
 - No third-party request on load. The OpenStrut iframe is created only after a click.
 - Every image and video declares its width and height. Videos use `preload="metadata"` and play only while on screen.
 - Motion uses `transform` and `opacity` and stops under `prefers-reduced-motion`.
+- Links that open on a phone (the Dawnbringer Android test) carry a QR button for desktop visitors (`.qr`, hidden on touch screens). `bun install && bun run qr` draws the QR files in `assets/qr/` from the list in `tools/qr.mjs`, with the Pulse tag `?s=praisetc&m=qr`.
 - `assets/diagrams/*-arch-*.svg` are the architecture diagrams; `assets/showcase/` holds the concept art, logo, v0.9 videos with posters, the attack strip and the Surto captures (`surto-*.webp`).

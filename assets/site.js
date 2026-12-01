@@ -527,6 +527,33 @@
     render();
   }
 
+  // QR buttons beside links that open on a phone (tools/qr.mjs; site.css shows them only with a mouse or
+  // trackpad). Hovering shows the QR through CSS, keyboard focus shows it ("peek"), and a click pins it
+  // open until a second click, Esc or an outside click. A QR that would leave the window opens on the left.
+  const qrs = $$('.qr');
+  if (qrs.length) {
+    const pin = (q, on) => { q.classList.toggle('pin', on); $('.qr-btn', q).setAttribute('aria-expanded', on); };
+    // Closes q; "shut" keeps it closed while the pointer is still on it.
+    const close = q => { pin(q, false); q.classList.toggle('peek', false); if (q.matches(':hover')) q.classList.add('shut'); };
+    const place = q => q.classList.toggle('qr-flip', R.clientWidth - q.getBoundingClientRect().right < $('.qr-pop', q).offsetWidth + 24);
+    qrs.forEach(q => {
+      const btn = $('.qr-btn', q);
+      q.addEventListener('mouseenter', () => place(q));
+      q.addEventListener('mouseleave', () => q.classList.toggle('shut', false));
+      btn.addEventListener('focus', () => { place(q); if (btn.matches(':focus-visible')) q.classList.add('peek'); });
+      btn.addEventListener('blur', () => q.classList.toggle('peek', false));
+      btn.addEventListener('click', () => {
+        if (q.classList.contains('pin')) return close(q);
+        qrs.forEach(o => o != q && close(o));
+        q.classList.toggle('shut', false);
+        pin(q, true);
+        place(q);
+      });
+    });
+    d.addEventListener('click', e => qrs.forEach(q => !q.contains(e.target) && q.classList.contains('pin') && close(q)));
+    d.addEventListener('keydown', e => e.key == 'Escape' && qrs.forEach(q => q.matches('.pin, .peek, :hover') && close(q)));
+  }
+
   // Lightbox: <button data-zoom> wraps the image (or a dark/light pair). Esc or an outside click closes.
   $$('[data-zoom]').forEach(btn => (btn.onclick = () => {
     const src = $$('img', btn).find(i => i.offsetWidth), dlg = d.createElement('dialog');
