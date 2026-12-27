@@ -31,4 +31,4 @@ bun run facts --release  # also fails while "confirmed" is false: run it before 
 - Motion stops under `prefers-reduced-motion`. The pages read and link the same without the script.
 - Visits and link clicks go to the studio's own counter, `pulse.praisetc.com`: no cookie, no stored IP. The code is at the end of `assets/site.js`, and it reads the `data-label` of the demo buttons.
 - Links that open on a phone carry a QR button for desktop visitors (`.qr`). `bun install && bun run qr` draws `assets/qr/` from `tools/qr.mjs`, with the Pulse tag `?s=praisetc&m=qr`.
-- `assets/art/` holds the images of the pages and `assets/og-*.jpg` the link previews. `assets/showcase/`, `assets/diagrams/`, `assets/og.png` and `assets/banner-ptc.svg` belong to the previous site; the pages no longer use them.
+- `assets/art/` holds the images of the pages and `assets/og-*.jpg` the link previews.
