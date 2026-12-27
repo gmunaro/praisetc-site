@@ -32,6 +32,7 @@ p{text-wrap:pretty}
 .lead{font-size:clamp(19px,1.5vw,22px);line-height:1.45}
 .mu,.fine{color:var(--mu)}
 .fine{font-size:16px}
+.fine a{display:inline-block;padding:10px 0;margin:-10px 0}
 
 /* The studio's cursor, from the ptc_ mark. */
 .cur{display:inline-block;width:.6em;height:.13em;margin-left:.07em;background:var(--or)}
@@ -121,8 +122,8 @@ p{text-wrap:pretty}
 .rows>*{display:grid;grid-template-columns:minmax(150px,26%) minmax(0,1fr);gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--ln)}
 .rows dt,.rows b{font-weight:650}
 .rows dd{color:var(--mu);max-width:44em}
-.rows a,.txl{text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:4px}
-.rows a:hover,.txl:hover{color:var(--ac)}
+.rows a,.fine a,.txl{text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:4px}
+.rows a:hover,.fine a:hover,.txl:hover{color:var(--ac)}
 
 /* Dawnbringer. */
 .key{position:relative;height:min(96svh,56.25vw + 90px);min-height:660px;overflow:hidden}
@@ -156,7 +157,9 @@ p{text-wrap:pretty}
 .app-bar button,.app-bar a,.demos button,.x{min-height:44px;padding:0 16px;border:1px solid var(--ln);background:#0000;cursor:pointer;display:inline-flex;align-items:center;font-size:16px;font-weight:600}
 .app-bar button:hover,.app-bar a:hover,.demos button:hover,.x:hover{border-color:var(--ac);color:var(--ac)}
 .app-frame{position:relative;display:grid;min-height:680px}
-.app-frame iframe{width:100%;height:100%;min-height:680px;border:0;display:block}
+/* Seen until the app paints over it. */
+.app-bar:not([hidden])+.app-frame::before{content:"Loading the app\2026";position:absolute;inset:0;display:grid;place-items:center;color:var(--mu)}
+.app-frame iframe{position:relative;width:100%;height:100%;min-height:680px;border:0;display:block}
 .app-face{position:relative;display:grid;align-content:end;gap:16px;padding:clamp(20px,3vw,40px);background:linear-gradient(#0b142200 30%,#0b1422e8 72%),url(art/os-rebar.webp) 50% 0/cover}
 .app-face .go{margin:0}
 .demos{display:flex;flex-wrap:wrap;gap:10px}
