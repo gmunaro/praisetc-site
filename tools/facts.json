@@ -5,6 +5,7 @@
     "db.version": "0.9.0",
     "db.platforms": "Windows, macOS and Linux",
     "db.android": "Free test on Android",
+    "db.android.link": "Android test",
     "db.languages": "14"
   },
   "url": {

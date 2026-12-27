@@ -47,8 +47,8 @@ p{text-wrap:pretty}
 
 /* Header of the inner pages, over the first image. */
 .top{position:absolute;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--g)}
-.top>a{display:flex;align-items:center;flex:none;width:70px;height:48px}
-.top img{width:112px;margin-left:-16px;flex:none}
+.top>a{display:flex;align-items:center;flex:none;height:48px;font:640 17px/1 Anybody,Archivo,sans-serif}
+.top img{width:112px;margin:0 -2px 0 -16px;flex:none}
 .top nav{display:flex;gap:clamp(13px,2.4vw,34px);font-size:17px;font-weight:550}
 .top nav a,.foot a,.ends nav a{display:inline-flex;align-items:center;min-height:44px}
 .top nav a span{border-bottom:2px solid transparent;padding:2px 0}
@@ -67,7 +67,7 @@ p{text-wrap:pretty}
 .f:focus-visible .to{outline:3px solid var(--ac);outline-offset:5px}
 .f>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .f::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 52%,#000b 76%,#000e 94%)}
-.f div{position:absolute;z-index:2;left:44px;top:calc(100% - 208px)}
+.f div{position:absolute;z-index:2;left:44px;top:calc(100% - 192px)}
 .f h2{font-size:clamp(23px,2.35vw,42px);white-space:nowrap}
 .f p{font-size:clamp(17px,1.25vw,20px);line-height:1.35;margin-top:9px}
 .to{display:inline-block;margin-top:14px;font-weight:650;font-size:17px;border-bottom:2px solid var(--or);padding-bottom:3px}
@@ -93,10 +93,13 @@ p{text-wrap:pretty}
 .sp>.im.fit{background:#17253d}
 .sp>.im.fit>img{object-fit:contain;padding:44px 0}
 .sp>.im.fit>[src*=nk]{mix-blend-mode:lighten}
-.sp.open>.im::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(#000b,#0000)}
+.sp.open{min-height:min(100svh,1000px)}
+.sp.open>.im::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(#000d 30%,#0000)}
+.sp.open>.im.fit::after{content:none}
 .sp.rev{grid-template-columns:minmax(0,54fr) minmax(0,46fr)}
 .sp.rev>.im{order:-1;clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
 .sp.rev>.tx{padding:84px var(--g) 84px 8px}
+.sp.rev.open>.im>img{padding-top:84px}
 .tx>*+*{margin-top:18px}
 .tx>.go{margin-top:28px}
 .tx .logo{width:min(400px,84%)}
@@ -129,10 +132,13 @@ p{text-wrap:pretty}
 .key .tx .logo{width:min(470px,100%)}
 .key .by{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:34px;display:flex;align-items:end;justify-content:space-between;gap:20px 48px}
 .key .by .lead{max-width:25em}
-.key .by .go{margin:0;flex-wrap:nowrap}
+.key .by .go{margin:0;flex:none;flex-wrap:nowrap}
 .key .by .fine{margin-top:10px}
 .key h1{font-size:0;line-height:0}
-.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+/* Wide or short windows: the scene moves down so the line clears the lantern. */
+@media (min-width:801px) and (min-aspect-ratio:17/10){.key>picture>img{object-position:50% 45%}}
+@media (min-width:801px) and (max-height:800px){.key .tx{top:80px}.key .tx .logo{width:380px}}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .shot img{width:100%}
 .wide{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);align-items:center;gap:clamp(24px,3vw,52px);padding:clamp(56px,7vw,100px) 0 clamp(56px,7vw,100px) var(--g)}
 .wide .shot{clip-path:polygon(64px 0,100% 0,100% 100%,0 100%)}
@@ -169,7 +175,8 @@ p{text-wrap:pretty}
 .dn b{position:absolute;z-index:1;bottom:20px;padding:6px 12px;background:#0d0d0fd9;font-size:16px}
 .dn b:first-of-type{left:var(--g)}.dn b:last-of-type{right:var(--g)}
 .dn input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.dn:has(:focus-visible){outline:3px solid var(--ac);outline-offset:-3px}
+/* Focus drawn on top: the cut and the images would hide an outline. */
+.shot:focus-visible::after,.dn:has(:focus-visible)::after{content:"";position:absolute;z-index:3;inset:0;border:5px solid var(--ac);pointer-events:none}
 
 /* Studio page and the closing block of the home page. */
 .band{display:flex;height:clamp(150px,24vw,360px);margin:52px calc(var(--g)*-1) 0}
@@ -198,7 +205,7 @@ p{text-wrap:pretty}
 /* QR beside links that open on a phone (tools/qr.mjs, site.js): mouse or trackpad only. */
 .qr{display:none}
 @media(hover:hover) and (pointer:fine) and (min-width:801px){.qr{display:inline-block;position:relative}}
-.qr-btn{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--mu);background:#0000;cursor:pointer}
+.qr-btn{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;font-weight:650;border:1px solid var(--mu);background:#0000;cursor:pointer}
 .qr-btn:hover,.qr.pin .qr-btn,.qr.peek .qr-btn{border-color:var(--ac);color:var(--ac)}
 .qr-icon{width:20px;height:20px}
 .qr-pop{position:absolute;z-index:30;left:calc(100% + 12px);top:50%;width:min-content;padding:12px 12px 10px;background:var(--bg);border:1px solid var(--ln);box-shadow:0 14px 34px #0008;transform-origin:0 50%;transform:translateY(-50%) scale(.2);opacity:0;visibility:hidden;transition:transform .18s ease-out,opacity .12s ease-out,visibility 0s linear .18s}
@@ -224,6 +231,7 @@ dialog.lb figure{display:grid;grid-template-rows:1fr auto;gap:10px;min-height:0;
   body{font-size:17px}
   .top{padding-block:8px;gap:8px}
   .top>a{width:48px}
+  .top>a span{display:none}
   .top img{width:80px;margin-left:-12px}
   .top nav{font-size:15.5px;gap:12px}
   .first{height:auto;max-height:none;min-height:0;display:grid;padding-bottom:0}
@@ -236,12 +244,12 @@ dialog.lb figure{display:grid;grid-template-rows:1fr auto;gap:10px;min-height:0;
   .f{position:relative;left:0;right:0;width:auto;height:max(222px,27.4svh);margin-top:-26px;--c:34px;clip-path:polygon(0 var(--c),100% 0,100% calc(100% - var(--c)),0 100%)}
   .f1{margin-top:0}
   .f3{clip-path:polygon(0 var(--c),100% 0,100% 100%,0 100%);height:max(198px,24svh)}
-  .f::after{background:linear-gradient(90deg,#000c 8%,#0006 48%,#0000 74%),linear-gradient(#0000 40%,#0008)}
+  .f::after{background:linear-gradient(90deg,#000d 10%,#000a 54%,#0000 82%),linear-gradient(#0000 40%,#0008)}
   .f div{left:var(--g);top:auto;bottom:42px;max-width:none}
   .f3 div{bottom:22px}
   .f h2{font-size:28px}.f p{font-size:17px;margin-top:6px}.to{margin-top:9px}
   .f1>img{width:132%;inset:0 auto auto 4%;object-position:50% 57%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 26%);mask-image:linear-gradient(90deg,#0000,#000 26%);filter:brightness(1.15)}
-  .f2>img{height:150%;inset:22px -70px auto auto;transform:none}
+  .f2>img{height:146%;inset:24px -84px auto auto;transform:none}
   .f2:hover>img{transform:none}
   .f2 div{max-width:210px}
   .f3>img{width:142%;inset:0 auto auto 0;object-position:50% 57%}
@@ -249,8 +257,10 @@ dialog.lb figure{display:grid;grid-template-rows:1fr auto;gap:10px;min-height:0;
   .sp>.im,.sp.rev>.im{order:-1;height:76vw;max-height:520px;clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),0 100%)}
   .sp>.im.fit>img{padding:24px 0 34px}
   .sp>.tx,.sp.rev>.tx{align-self:stretch;max-width:none;padding:26px var(--g) 64px}
-  .sp.open>.im{height:100vw}
-  .sp.open>.im.fit>img{padding:66px 0 36px}
+  .sp.open{min-height:0;padding-top:60px}
+  .sp.open>.im{height:86vw}
+  .sp.open>.im::after{content:none}
+  .sp.open>.im.fit>img{padding:16px 0 40px}
   .tx .logo{width:min(290px,80%)}
   .w3,.w2{grid-template-columns:1fr;gap:32px;margin-top:36px}
   .rows>*{grid-template-columns:1fr;padding:16px 0}

@@ -16,12 +16,16 @@ Object.assign(text, { 'site.css': kb('assets/site.css'), 'site.js': kb('assets/s
 const PAGES = ['index.html', ...['dawnbringer', 'openstrut', 'surto', 'engineering'].map(p => `projects/${p}/index.html`)];
 const check = process.argv.includes('--check') || process.argv.includes('--release');
 const pick = (map, key, page) => { if (!(key in map)) throw new Error(`${page}: unknown fact "${key}"`); return map[key]; };
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 let stale = 0;
 for (const page of PAGES) {
   const file = new URL(page, root), old = readFileSync(file, 'utf8');
+  let found = 0;
   const now = old
-    .replace(/(<(\w+)[^>]* data-fact="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g, (_, open, tag, key, close) => open + pick(text, key, page) + close)
-    .replace(/(data-url="([^"]+)" href=")[^"]*/g, (_, open, key) => open + pick(url, key, page));
+    .replace(/(<(\w+)[^>]* data-fact="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g, (_, open, tag, key, close) => (found++, open + esc(pick(text, key, page)) + close))
+    .replace(/(data-url="([^"]+)" href=")[^"]*/g, (_, open, key) => (found++, open + esc(pick(url, key, page))));
+  // A marker written another way stops the run instead of silently keeping an old fact.
+  if (found != (old.match(/data-(fact|url)=/g) || []).length) throw new Error(`${page}: a data-fact or data-url marker is malformed`);
   if (now == old) continue;
   stale++;
   if (!check) writeFileSync(file, now);

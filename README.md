@@ -12,7 +12,7 @@ Site of PRAISE THE CODE, published by GitHub Pages from the root of `main` at ht
 
 ## Release facts
 
-Everything the site says about a Dawnbringer release (version, platforms, Android, links) lives in `tools/facts.json`.
+Everything the site says about a Dawnbringer release (version, platforms, Android, languages, links) lives in `tools/facts.json`.
 
 ```sh
 bun run facts            # writes the facts into the pages
@@ -20,7 +20,7 @@ bun run facts --check    # fails if a page is out of date
 bun run facts --release  # also fails while "confirmed" is false: run it before a merge
 ```
 
-`confirmed` turns true only when the values match the published release. The same command measures the stylesheet and the script for the studio page, so run it after editing either.
+`confirmed` turns true only when the values match the published release. The same command measures the stylesheet and the script for the studio page, so run it after editing either. A new Android link also needs `bun run qr`.
 
 ## How it is built
 
