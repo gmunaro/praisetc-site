@@ -1,273 +1,104 @@
 <!doctype html>
-<html lang="en" data-world="dawnbringer" data-fixed>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ptc-theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Dawnbringer case study: deterministic engine, v0.9 lighting and Votive Gothic art | Praise The Code</title>
-<meta name="description" content="How Dawnbringer is built: an integer-only Godot 4.5 battle engine, six test layers with 4,671 GUT tests, the v0.9 dynamic lighting in development and the Votive Gothic art direction.">
+<title>Dawnbringer: how the game is made | Praise The Code</title>
+<meta name="description" content="Dawnbringer is a dark fantasy roguelike auto-battler by Praise The Code. How its fights work without dice, who the Landlords are, and what its art, music and sound are made of.">
 <link rel="canonical" href="https://praisetc.com/projects/dawnbringer/">
-<meta name="theme-color" content="#0B0710" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0713">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Praise The Code">
-<meta property="og:title" content="Dawnbringer case study">
-<meta property="og:description" content="Integer-only battle engine, six test layers, v0.9 dynamic lighting in development and the Votive Gothic art direction.">
+<meta property="og:title" content="Dawnbringer">
+<meta property="og:description" content="A dark fantasy roguelike auto-battler with no dice, by Praise The Code.">
 <meta property="og:url" content="https://praisetc.com/projects/dawnbringer/">
-<meta property="og:image" content="https://praisetc.com/assets/showcase/dawnbringer-concept.webp">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="900">
+<meta property="og:image" content="https://praisetc.com/assets/og-dawnbringer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-<body class="w-db">
-<div class="atmo" aria-hidden="true"><i class="a-st"></i><i class="a-db"></i><i class="a-os"></i></div>
+<body class="db">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><span class="prog" aria-hidden="true"></span><div class="wrap">
-  <a class="brand" href="../../" aria-label="Praise The Code, overview"><img class="theme-dark" src="../../assets/mark-dark.svg" width="32" height="32" alt="ptc_ mark"><img class="theme-light" src="../../assets/mark-light.svg" width="32" height="32" alt="ptc_ mark"><span>Praise The Code</span></a>
-  <nav class="links" aria-label="Main"><a href="../../">Overview</a><a href="./" aria-current="page">Dawnbringer</a><a href="../openstrut/">OpenStrut</a><a href="../surto/">Surto</a><a href="../engineering/">Engineering</a></nav>
-  <span class="world-pill"><i aria-hidden="true"></i><span class="sr">Visual world: </span><span>DAWNBRINGER</span></span>
-  <button class="tog" type="button" aria-pressed="false"><i aria-hidden="true"></i>Dark</button>
-</div></header>
-
+<header class="top">
+  <a href="../../" aria-label="Praise The Code, home"><img src="../../assets/mark-transparent.svg" width="112" height="112" alt=""></a>
+  <nav aria-label="Main"><a href="../dawnbringer/" aria-current="page"><span>Dawnbringer</span></a><a href="../openstrut/"><span>OpenStrut</span></a><a href="../surto/"><span>Surto</span></a><a href="../engineering/"><span>Studio</span></a></nav>
+</header>
 <main id="main">
-<section class="hero">
-  <div class="wrap">
-    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../">praisetc.com</a></li><li>Projects</li><li aria-current="page">Dawnbringer</li></ol></nav>
-    <div class="hero-g">
-      <div class="rule">
-        <p class="eye">Case study 01 <b>//</b> game engineering <b>//</b> art direction</p>
-        <h1 class="h-logo"><img src="../../assets/showcase/dawnbringer-logo.webp" width="720" height="180" decoding="async" alt="Dawnbringer"></h1>
-        <p class="lead">Votive Gothic pixel art on a deterministic Godot 4.5 core, guarded by 4,671 GUT tests across six verification layers.</p>
-        <ul class="chips" aria-label="Status">
-          <li><b>v0.7.2</b> Demo · Desktop + Android test</li>
-          <li><b>v0.9</b> Lighting · In dev</li>
-          <li>Export presets · 5 platforms</li>
-          <li>Zero RNG core</li>
-        </ul>
-        <div class="acts"><a class="btn p ext" href="https://dawnbringergame.com/download/">Play the demo</a><a class="btn ext" href="https://dawnbringergame.com/beta/">Android test</a><span class="qr"><button type="button" class="qr-btn" aria-expanded="false" aria-label="Show QR code: Android test"><svg class="qr-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M3 3h8v8H3zm2 2v4h4V5zm1 1h2v2H6zm7-3h8v8h-8zm2 2v4h4V5zm1 1h2v2h-2zM3 13h8v8H3zm2 2v4h4v-4zm1 1h2v2H6zm7-3h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm-6 2h2v2h-2zm4 0h2v2h-2zm2 2h2v2h-2zm-4 0h2v2h-2z"/></svg></button><span class="qr-pop"><img class="qr-code" src="../../assets/qr/dawnbringer-beta.svg" width="205" height="205" alt=""><span class="qr-cap">Scan with your phone</span></span></span><a class="btn ext" href="https://dawnbringergame.com/presskit/">Press kit</a></div>
-      </div>
-      <aside class="card cut" aria-label="Release status">
-        <p class="eye">Release status</p>
-        <ul class="rows">
-          <li><span>Demo</span><span class="v">v0.7.2 on Windows, macOS and Linux</span></li>
-          <li><span>Mobile</span><span class="v">Android closed test</span></li>
-          <li><span>Presets</span><span class="v">Windows, macOS, Linux, Android, iOS</span></li>
-          <li><span>PvP</span><span class="v">Gated offline in v0.7.2</span></li>
-          <li><span>Site</span><a class="ext" href="https://dawnbringergame.com/">dawnbringergame.com</a></li>
-        </ul>
-      </aside>
-    </div>
-    <figure class="frame" style="margin-top:clamp(30px,4.5vw,52px)">
-      <div class="lantern" data-lantern><img src="../../assets/showcase/dawnbringer-concept.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="Dawnbringer R4 concept art: a knight with a lantern and a red cape faces the Charnel Maw across flooded ruins under a broken eclipse."><span class="glow" aria-hidden="true"></span><span class="tagline">R4 CONCEPT ART</span></div>
-      <figcaption><b>R4 concept art //</b> The lantern bearer and the Charnel Maw, the v0.9 Landlord. On desktop, move the pointer to carry the lantern glow.</figcaption>
-    </figure>
+<section class="key">
+  <picture><source media="(max-width:800px)" srcset="../../assets/art/db-key-tall.webp" width="780" height="1560"><img src="../../assets/art/db-key.webp" width="1600" height="1000" fetchpriority="high" alt="A hunter in a red cape holds a lantern up to the Charnel Maw, a giant stone mouth, under a black sun."></picture>
+  <div class="tx">
+    <h1><img class="logo" src="../../assets/art/db-logo.webp" width="760" height="175" alt="Dawnbringer"></h1>
+    <p class="say dis">Every week, a Landlord comes to collect.</p>
+  </div>
+  <div class="by">
+    <div><p class="lead">Walk a dark land, pick your fights and build a hunter who can pay, or win.</p>
+    <p class="fine">Version <span data-fact="db.version">0.9.0</span> for <span data-fact="db.platforms">Windows, macOS and Linux</span>.</p></div>
+    <div class="go"><a class="bt" data-url="db.download" href="https://dawnbringergame.com/download/">Play the free demo</a><a class="lk" data-url="db.android" href="https://dawnbringergame.com/beta/"><span>Android test</span></a><span class="qr"><button type="button" class="qr-btn" aria-expanded="false" aria-label="Show QR code: Android test"><svg class="qr-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M3 3h8v8H3zm2 2v4h4V5zm1 1h2v2H6zm7-3h8v8h-8zm2 2v4h4V5zm1 1h2v2h-2zM3 13h8v8H3zm2 2v4h4v-4zm1 1h2v2H6zm7-3h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm-6 2h2v2h-2zm4 0h2v2h-2zm2 2h2v2h-2zm-4 0h2v2h-2z"/></svg></button><span class="qr-pop"><img class="qr-code" src="../../assets/qr/dawnbringer-beta.svg" width="205" height="205" loading="lazy" alt="QR code of the Dawnbringer Android test page"><span class="qr-cap">Scan with your phone</span></span></span></div>
   </div>
 </section>
 
-<section class="sec cv" id="lighting" aria-labelledby="h-light">
-  <div class="wrap">
-    <div class="sh"><p class="num">01 // v0.9 lighting // in development</p><h2 id="h-light">Dynamic lighting lab</h2><p class="lead">Drag across one Godot 4.5 fight to switch the v0.9 lighting rig between off and high.</p></div>
-    <div class="tabs" role="tablist" aria-label="Lighting demos">
-      <button type="button" role="tab" id="t-l1" aria-controls="p-l1" aria-selected="true">OFF ↔ HIGH curtain</button>
-      <button type="button" role="tab" id="t-l2" aria-controls="p-l2" aria-selected="false" tabindex="-1">Full combat loop</button>
-    </div>
-    <figure class="frame">
-      <div id="p-l1" role="tabpanel" aria-labelledby="t-l1">
-        <div data-vid data-cur>
-          <div class="cur" style="--pos:56%">
-            <video class="lo" width="960" height="540" poster="../../assets/showcase/dawnbringer-v09-off-poster.webp" muted loop playsinline preload="metadata" aria-label="The same fight with dynamic lighting off."><source src="../../assets/showcase/dawnbringer-v09-compare-off.mp4" type="video/mp4"><source src="../../assets/showcase/dawnbringer-v09-compare-off.webm" type="video/webm"></video>
-            <video class="hi" width="960" height="540" poster="../../assets/showcase/dawnbringer-v09-poster.webp" muted loop playsinline preload="metadata" aria-label="The same fight with dynamic lighting on high: wet floor reflections, mist and rim light."><source src="../../assets/showcase/dawnbringer-v09-compare-high.mp4" type="video/mp4"><source src="../../assets/showcase/dawnbringer-v09-compare-high.webm" type="video/webm"></video>
-            <span class="cur-line" aria-hidden="true"></span>
-            <span class="badge"><i></i>v0.9 DEV // DYNAMIC LIGHTING</span>
-            <span class="cur-lab l" aria-hidden="true">HIGH</span><span class="cur-lab r" aria-hidden="true">OFF</span>
-          </div>
-          <div class="cur-bar">
-            <label class="sr" for="cur-r">Share of the frame with lighting on high</label>
-            <input id="cur-r" type="range" min="0" max="100" value="56">
-            <output for="cur-r">56% HIGH</output>
-            <button type="button" data-pos="0">0% OFF</button><button type="button" data-pos="50">50% SPLIT</button><button type="button" data-pos="100">100% HIGH</button><button type="button" data-play>Play</button>
-          </div>
-        </div>
-      </div>
-      <div id="p-l2" role="tabpanel" aria-labelledby="t-l2" hidden>
-        <div class="stage" data-vid>
-          <video width="960" height="540" poster="../../assets/showcase/dawnbringer-v09-poster.webp" muted loop playsinline preload="metadata" aria-label="v0.9 combat loop: Prepare, Penance thorns, a blocked first round, then a sword counter in round two."><source src="../../assets/showcase/dawnbringer-v09-loop.mp4" type="video/mp4"><source src="../../assets/showcase/dawnbringer-v09-loop.webm" type="video/webm"></video>
-          <span class="badge"><i></i>v0.9 DEV // DYNAMIC LIGHTING</span>
-          <div class="vid-ctl"><button type="button" data-play>Play</button></div>
-        </div>
-      </div>
-      <figcaption><b>Godot 4.5 captures //</b> The curtain plays the same 2.2 s with lighting off and on high, kept in sync. The full loop runs 3.3 s on high.</figcaption>
-    </figure>
-    <div class="cards c4" style="margin-top:20px">
-      <article class="card"><p class="eye">Performance</p><h3>Light budget</h3><p>Up to 6 lights on high and 2 on low. Off stops processing, so it costs nothing.</p></article>
-      <article class="card"><p class="eye">Materials</p><h3>Wet floor and mist</h3><p>The floor reflects each light and the mist scatters it, both synced every frame.</p></article>
-      <article class="card"><p class="eye">Vector art</p><h3>SVG rigs</h3><p>Heroes and the Charnel Maw are vector rigs capped at 500 KB, so they stay sharp from phone to 4K.</p></article>
-      <article class="card"><p class="eye">Accessibility</p><h3>Safe flicker</h3><p>Flicker stays under 3 Hz, and Reduce motion freezes flicker, ripples, mist and shock rings.</p></article>
-    </div>
+<section class="wide" aria-labelledby="h1">
+  <div class="tx">
+    <h2 id="h1">No dice<i class="cur" aria-hidden="true"></i></h2>
+    <p class="lead mu">Fights play out on their own, and nothing in them is random. The same build against the same foe always ends the same way.</p>
+    <p class="mu">Losing means the build was wrong, not the roll.</p>
+  </div>
+  <button type="button" class="shot" data-zoom="A fight against the Orchard Eater, round 3" aria-label="Enlarge: A fight against the Orchard Eater, round 3"><img src="../../assets/art/db-screen-fight.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Battle screen, round 3: the Orchard Eater strikes a hunter named Owain. Both life bars, stats and the hunter’s items are on screen."></button>
+</section>
+
+<section class="wide rev" aria-labelledby="h2">
+  <div class="tx">
+    <h2 id="h2">You can always look first</h2>
+    <p class="lead mu">Every foe shows the gear it fights with. The Stone of Despair speaks up only when a fight would kill you.</p>
+  </div>
+  <button type="button" class="shot" data-zoom="The Stone of Despair warns about the Callused Pruner" aria-label="Enlarge: The Stone of Despair warns about the Callused Pruner"><img src="../../assets/art/db-screen-stone.webp" width="1005" height="741" loading="lazy" decoding="async" alt="Card of a foe, the Callused Pruner, with its life, attack and items, and the warning: This fight would kill you."></button>
+</section>
+
+<section class="se raise" aria-labelledby="h3">
+  <h2 id="h3">Nineteen Landlords, six regions</h2>
+  <p class="lead mu">Pay the tithe or fight. In week 3 there is no tithe.</p>
+  <div class="lords">
+    <img src="../../assets/art/db-orchard-eater.webp" width="556" height="702" loading="lazy" alt="A giant wrapped in frozen planks, with a crown of branches and a red cape.">
+    <img src="../../assets/art/db-lamplure.webp" width="713" height="672" loading="lazy" alt="A blue sea beast with an open jaw and a glowing shard on its head.">
+    <img src="../../assets/art/db-scalding-colossus.webp" width="744" height="739" loading="lazy" alt="An iron giant whose belly glows with molten metal and breathes steam.">
+  </div>
+  <div class="lnames" aria-hidden="true"><span>The Orchard Eater</span><span>The Lamplure</span><span>The Scalding Colossus</span></div>
+</section>
+
+<section class="se" aria-labelledby="h4">
+  <h2 id="h4">Between fights</h2>
+  <div class="w2">
+    <div><button type="button" class="shot" data-zoom="The House, where a hunter is built before each run" aria-label="Enlarge: The House, where a hunter is built before each run"><img src="../../assets/art/db-screen-house.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The House screen: a red-haired hunter with armour and club, a jar of items, and a choice of how much gold to carry."></button><h3 style="margin-top:20px">Build a hunter</h3><p>Choose a look, a weapon and how much of your bank to carry. Death takes the purse, never the bank.</p></div>
+    <div><button type="button" class="shot" data-zoom="The shop" aria-label="Enlarge: The shop"><img src="../../assets/art/db-screen-shop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The shop screen: weapons and charms with their prices, and the build they would join."></button><h3 style="margin-top:20px">Spend what you won</h3><p>105 items in ten families. Two, four or six pieces of a family unlock its bonuses.</p></div>
   </div>
 </section>
 
-<section class="sec cv" id="stack" aria-labelledby="h-stack">
-  <div class="wrap">
-    <div class="sh"><p class="num">02 // Stack</p><h2 id="h-stack">Five languages around one core</h2><p class="lead">What each language does for the game. Select a node to read it.</p></div>
-    <div class="orbit" data-orbit>
-      <div class="orbit-wrap"><div class="orbit-stage">
-        <div class="orb-ring r1">
-          <span class="orb-arm" style="--a:-120deg"><button class="orb" type="button" data-k="02" data-icon="prism" data-name="GLSL" data-sub="Crisp pixels" data-d="2x pixel art at 1080p or on a phone gets uneven texels. A sharp-bilinear shader keeps each texel the same size.">02</button></span>
-          <span class="orb-arm" style="--a:-8deg"><button class="orb" type="button" data-k="03" data-icon="hooks" data-name="Python" data-sub="Art + sound gen" data-d="Sprites are redrawn at 2x by scripts, never upscaled, and every sound is synthesized from a seed, with no samples.">03</button></span>
-          <span class="orb-arm" style="--a:130deg"><button class="orb" type="button" data-k="04" data-icon="braces" data-name="JSON · CSV" data-sub="14 locales" data-d="Content is pure data, and every string ships in 14 locales.">04</button></span>
-        </div>
-        <div class="orb-ring r2">
-          <span class="orb-arm" style="--a:-35deg"><button class="orb" type="button" data-k="05" data-icon="ts" data-name="TypeScript" data-sub="Async PvP" data-d="A lab bot replays each weekly challenge before it reaches the board, so PvP needs no game server. Off in v0.7.2.">05</button></span>
-        </div>
-        <button class="orb-hub" type="button" data-k="01" data-icon="cube" data-name="GDScript" data-sub="Battle engine" data-d="Integer math and no randomness: the same inputs always give the same fight, so forecasts match and any run can be replayed.">01 GDScript</button>
-        <button class="orb-tog" type="button" aria-pressed="false" aria-label="Pause the orbit">Pause</button>
-      </div></div>
-      <div class="orbit-panel">
-        <p class="eye">Dawnbringer stack <b>//</b> 5 languages</p>
-        <div class="orb-chips" role="group" aria-label="Dawnbringer stack nodes" style="--rows:3"></div>
-        <p class="const-out" aria-live="polite"><b data-o="t">01 // GDScript // Battle engine</b><span data-o="d">Integer math and no randomness: the same inputs always give the same fight, so forecasts match and any run can be replayed.</span></p>
-      </div>
-    </div>
-  </div>
+<section class="se raise" aria-labelledby="h5">
+  <h2 id="h5">What it is made of</h2>
+  <dl class="rows">
+    <div><dt>Art</dt><dd>Dawnbringer's art was made with AI under the developer's direction: image models (OpenAI GPT Image and Google Gemini) were used for part of it, including battle backdrops, icons, map markers and the reference images for the title art and the hunter's body, and most of the rest was drawn as code with AI language models.</dd></div>
+    <div><dt>Music</dt><dd>The main tracks were generated with Google Lyria. The character themes were composed for the game and rendered from the public domain samples of VSCO 2 Community Edition.</dd></div>
+    <div><dt>Sound</dt><dd>Effects by Kenney, StarNinjas and Oiboo, field recordings by Freesound authors, and effects made for the game. The in-game credits name everyone.</dd></div>
+    <div><dt>Access</dt><dd>Palettes for three kinds of colour blindness, and a shape beside every colour cue.</dd></div>
+    <div><dt>Languages</dt><dd><span data-fact="db.languages">14</span>, for the interface and every text.</dd></div>
+    <div><dt>Engine</dt><dd>Godot 4.5.</dd></div>
+    <div><dt>More</dt><dd><a data-url="db.site" href="https://dawnbringergame.com/">dawnbringergame.com</a> and the <a data-url="db.presskit" href="https://dawnbringergame.com/presskit/">press kit</a>.</dd></div>
+  </dl>
 </section>
 
-<section class="sec cv" id="architecture" aria-labelledby="h-arch">
-  <div class="wrap">
-    <div class="sh"><p class="num">03 // Architecture</p><h2 id="h-arch">Architecture and verification</h2><p class="lead">Data, a deterministic rules core, the 2x renderer and edge services, with six test layers under all four.</p></div>
-    <figure class="frame">
-      <button class="zoom" type="button" data-zoom data-cap="Dawnbringer architecture: data and localization, deterministic core, Votive Gothic 2x renderer with procedural audio, edge services, and the six-layer verification pipeline underneath.">
-        <img class="theme-dark" src="../../assets/diagrams/dawnbringer-arch-dark.svg" width="960" height="460" decoding="async" alt="Dawnbringer architecture diagram with four zones and a six-layer verification pipeline underneath.">
-        <img class="theme-light" src="../../assets/diagrams/dawnbringer-arch-light.svg" width="960" height="460" decoding="async" alt="Dawnbringer architecture diagram with four zones and a six-layer verification pipeline underneath.">
-      </button>
-      <figcaption><b>Fig. 01 //</b> Godot 4.5 architecture. Select the diagram to enlarge it.</figcaption>
-    </figure>
-    <div class="cards c4" style="margin-top:20px">
-      <article class="card"><p class="eye">Deterministic core</p><h3>Integer clock</h3><p>No random calls in battle code. Same inputs give the same result, so the forecast always matches the fight.</p></article>
-      <article class="card"><p class="eye">Verification</p><h3>Six-layer test ladder</h3><p>L0 checks rules in under 2 minutes on every push. L5 bots play from screenshots on 12 screen formats.</p></article>
-      <article class="card"><p class="eye">Data + i18n</p><h3>JSON and 14 locales</h3><p>105 items, 19 Landlords and 6 biomes are data, so they change without code, in 14 locales.</p></article>
-      <article class="card"><p class="eye">Edge services</p><h3>Async PvP, gated</h3><p>A lab bot replays each PvP run before it is ranked, so there is no game server. v0.7.2 ships it off.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec cv" id="art" aria-labelledby="h-art">
-  <div class="wrap">
-    <div class="sh"><p class="num">04 // Art direction</p><h2 id="h-art">Votive Gothic</h2><p class="lead">A candle carried through a house that belongs to someone else. Five rules, each with a test an artist can run, shown here on the game's own rigs, strips and footage.</p></div>
-    <div class="ad">
-      <article class="ad-p ad-wide" data-wick>
-        <h3 class="ad-h"><b>P1</b>The wick is the only warm thing</h3>
-        <div class="ad-st st-p1">
-          <img class="m" src="../../assets/showcase/dawnbringer-maw.webp" width="720" height="720" loading="lazy" decoding="async" alt="The Charnel Maw, a Landlord: a stone maw ringed with teeth, violet throat, on a pile of bones.">
-          <img class="h" src="../../assets/showcase/dawnbringer-rig-choirmaster.svg" width="600" height="600" loading="lazy" decoding="async" alt="The Gravebound Choirmaster, a champion, holding a crozier with a lit lantern.">
-          <img class="w" src="../../assets/showcase/dawnbringer-wick.svg" width="600" height="600" loading="lazy" decoding="async" alt="" aria-hidden="true">
-        </div>
-        <div class="ad-c"><button type="button" aria-pressed="false">Wick only</button><p class="ad-o">#FFE9A8, the top of the ember ramp, belongs to the player's light. On the Choirmaster it paints only the lantern. The Charnel Maw's rig uses no ember colour at all.</p></div>
-        <div class="ad-pal" role="img" aria-label="Dark Fantasy 32 colours each rig paints with; a gold underline marks the ember ramp. Choirmaster: 23 of 32, all 3 ember. Charnel Maw: 23 of 32, no ember.">
-<div class="ad-row"><span>Choirmaster<b>23 of 32 // ember 3 of 3</b></span><div><i style="--c:#0B0710"></i><i style="--c:#140E1F"></i><i style="--c:#1E1428"></i><i style="--c:#2C1C33"></i><i style="--c:#3A2A3C"></i><i style="--c:#4C3742"></i><i style="--c:#5E4548"></i><i style="--c:#71564E"></i><i style="--c:#8A6A56"></i><i style="--c:#A6845F"></i><i style="--c:#A98B6B"></i><i style="--c:#C9A97B"></i><i style="--c:#E3CDA4"></i><i style="--c:#F2E3C6"></i><i style="--c:#7E2E34"></i><i style="--c:#B2403F"></i><i></i><i></i><i></i><i></i><i class=e style="--c:#E0873A"></i><i class=e style="--c:#F5C05C"></i><i class=e data-wk style="--c:#FFE9A8"></i><i></i><i></i><i></i><i style="--c:#5B3A82"></i><i style="--c:#8A5FBF"></i><i style="--c:#C39BE8"></i><i style="--c:#5A6672"></i><i></i><i></i></div></div>
-<div class="ad-row"><span>Charnel Maw<b>23 of 32 // ember 0 of 3</b></span><div><i style="--c:#0B0710"></i><i style="--c:#140E1F"></i><i style="--c:#1E1428"></i><i style="--c:#2C1C33"></i><i style="--c:#3A2A3C"></i><i style="--c:#4C3742"></i><i style="--c:#5E4548"></i><i style="--c:#71564E"></i><i style="--c:#8A6A56"></i><i></i><i style="--c:#A98B6B"></i><i style="--c:#C9A97B"></i><i style="--c:#E3CDA4"></i><i style="--c:#F2E3C6"></i><i style="--c:#7E2E34"></i><i style="--c:#B2403F"></i><i style="--c:#D66A51"></i><i style="--c:#3C4E78"></i><i></i><i></i><i class=e></i><i class=e></i><i class=e></i><i></i><i></i><i></i><i style="--c:#5B3A82"></i><i style="--c:#8A5FBF"></i><i style="--c:#C39BE8"></i><i style="--c:#5A6672"></i><i style="--c:#93A0AE"></i><i style="--c:#CBD6E2"></i></div></div>
-        </div>
-      </article>
-
-      <article class="ad-p ad-wide" data-sil>
-        <h3 class="ad-h"><b>P2</b>Silhouette first</h3>
-        <div class="ad-st st-p2" role="group" aria-label="Silhouette test: flat #0B0710 shapes on #3A2A3C">
-          <button type="button" aria-pressed="false" style="--i:0"><span class="s" aria-hidden="true"></span><span class="n">Gravebound Choirmaster<small>champion</small></span><span class="sr">Reveal figure 1</span></button>
-          <button type="button" aria-pressed="false" style="--i:1"><span class="s" aria-hidden="true"></span><span class="n">Tithe-Taker<small>monster</small></span><span class="sr">Reveal figure 2</span></button>
-          <button type="button" aria-pressed="false" style="--i:2"><span class="s" aria-hidden="true"></span><span class="n">The Night Watchman<small>Landlord</small></span><span class="sr">Reveal figure 3</span></button>
-          <button type="button" aria-pressed="false" style="--i:3"><span class="s" aria-hidden="true"></span><span class="n">The Charnel Maw<small>Landlord</small></span><span class="sr">Reveal figure 4</span></button>
-        </div>
-        <div class="ad-c"><p class="ad-o">Every figure has to read as a flat ink shape, with one hook nobody else has. Name each one, then tap it to check.</p></div>
-      </article>
-
-      <article class="ad-p">
-        <h3 class="ad-h"><b>P3</b>Pose over frames</h3>
-        <div class="alab" data-alab>
-          <div class="ad-st st-p3"><div class="alab-vp" role="img" aria-label="Champion light attack, six pixel-art frames"><b>F1 ANTICIPATION</b></div></div>
-          <div class="alab-c" role="group" aria-label="Playback">
-            <button type="button" data-speed="1" aria-pressed="true">1x</button><button type="button" data-speed="2" aria-pressed="false">2x</button><button type="button" data-speed="4" aria-pressed="false">4x</button><button type="button" data-play>Pause</button><button type="button" data-stepf>Step</button>
-          </div>
-          <div class="alab-tl" role="group" aria-label="Frames, width by duration">
-            <button type="button" style="--w:110"><b>F1</b><span>110 ms</span></button><button type="button" style="--w:160"><b>F2</b><span>160 ms</span></button><button type="button" style="--w:40"><b>F3</b><span>40 ms</span></button><button type="button" style="--w:90"><b>F4</b><span>90 ms</span></button><button type="button" style="--w:100"><b>F5</b><span>100 ms</span></button><button type="button" style="--w:120"><b>F6</b><span>120 ms</span></button>
-          </div>
-          <p class="alab-out ad-o" aria-live="polite"><b>Frame 1 of 6, anticipation.</b> 110 ms at 1x.</p>
-          <p class="ad-o">The held peak lasts 160 ms, four times the 40 ms strike. At 4x the 33 ms floor drops the smear first; the hold and the impact stay.</p>
-        </div>
-      </article>
-
-      <article class="ad-p" data-rig='{"ground":["light_pool","shadow"],"length":1.6,"tracks":{"body":[{"t":0},{"t":0.8,"r":2,"p":[-1,5],"s":[1.012,0.99]},{"t":1.6}],"leg_l":[{"t":0},{"t":0.8,"p":[0,5],"s":[1,0.979]},{"t":1.6}],"leg_r":[{"t":0},{"t":0.8,"p":[0,5],"s":[1,0.979]},{"t":1.6}],"head":[{"t":0,"r":-1.5},{"t":0.3,"r":-2.5},{"t":1.1,"r":3.5},{"t":1.6,"r":-1.5}],"arm_l":[{"t":0,"r":3},{"t":0.9,"r":-8},{"t":1.6,"r":3}],"hand_l":[{"t":0,"r":6},{"t":0.4,"r":10},{"t":1.2,"r":-10},{"t":1.6,"r":6}],"arm_r":[{"t":0,"r":-1},{"t":0.8,"r":4},{"t":1.6,"r":-1}],"weapon":[{"t":0,"r":-2},{"t":0.3,"r":-3},{"t":1.1,"r":4},{"t":1.6,"r":-2}],"skulls":[{"t":0},{"t":0.4,"r":5,"p":[6,-5]},{"t":0.8,"p":[0,-10]},{"t":1.2,"r":-5,"p":[-6,-4]},{"t":1.6}],"shadow":[{"t":0},{"t":0.8,"s":[1.03,1]},{"t":1.6}]}}'>
-        <h3 class="ad-h"><b>P4</b>Small motion, big character</h3>
-        <div class="ad-st st-p4">
-          <img src="../../assets/showcase/dawnbringer-rig-choirmaster.svg" width="600" height="600" loading="lazy" decoding="async" alt="The Gravebound Choirmaster rig in its idle loop: lantern crozier in one hand, floating skulls by the other.">
-        </div>
-        <div class="ad-c"><button type="button" data-run>Pause</button><button type="button" data-ghost aria-pressed="false">Rest pose</button></div>
-        <p class="ad-o">The game's idle for this rig: chest, head, arms and skulls drift on their own pivots, nothing slides the whole body, and the wick flickers on its own clock. Show the rest pose to see how little moves.</p>
-      </article>
-
-      <article class="ad-p ad-wide" data-freeze>
-        <h3 class="ad-h"><b>P5</b>State is never in doubt</h3>
-        <div class="ad-st st-p5">
-          <video width="960" height="540" poster="../../assets/showcase/dawnbringer-v09-poster.webp" muted loop playsinline preload="none" aria-label="v0.9 combat loop: the Ironbound Penitent against the Charnel Maw."><source src="../../assets/showcase/dawnbringer-v09-loop.mp4" type="video/mp4"><source src="../../assets/showcase/dawnbringer-v09-loop.webm" type="video/webm"></video>
-          <span class="fz-bar" aria-hidden="true"></span>
-          <span class="slot a" aria-hidden="true"><em>Your life and stats</em></span>
-          <span class="slot b" aria-hidden="true"><em>Phase and round</em></span>
-          <span class="slot c" aria-hidden="true"><em>The Landlord's life and stats</em></span>
-        </div>
-        <div class="ad-c"><button type="button" data-vplay>Play</button><button type="button" data-fz aria-pressed="false">Freeze and read</button><p class="ad-o" aria-live="polite">Pause the fight on any frame: who is winning has to be readable in 2 seconds.</p></div>
-      </article>
-    </div>
-
-    <div class="ad-df">
-      <h3>Dark Fantasy 32</h3>
-<div class="pal" data-pal>
-      <div class="pal-f" role="group" aria-label="Filter the palette">
-        <button type="button" data-f="all" aria-pressed="true">All 32</button>
-        <button type="button" data-f="reserved" aria-pressed="false">Reserved (3)</button>
-        <button type="button" data-f="ashen_reach" aria-pressed="false">Ashen Reach</button>
-        <button type="button" data-f="hanging_wood" aria-pressed="false">Hanging Wood</button>
-        <button type="button" data-f="ossuary_steps" aria-pressed="false">Ossuary Steps</button>
-        <button type="button" data-f="drowned_vigil" aria-pressed="false">Drowned Vigil</button>
-        <button type="button" data-f="cinder_foundry" aria-pressed="false">Cinder Foundry</button>
-        <button type="button" data-f="last_light_gate" aria-pressed="false">Last Light Gate</button>
-      </div>
-      <div class="pal-b">
-        <div>
-          <div class="pal-g">
-            <div class="pal-r"><span>ink</span><div><button class="sw" type="button" data-r="ink" data-h="#0B0710" style="--c:#0B0710" aria-label="#0B0710, ink 1"></button><button class="sw" type="button" data-r="ink" data-h="#140E1F" style="--c:#140E1F" aria-label="#140E1F, ink 2"></button><button class="sw" type="button" data-r="ink" data-h="#1E1428" style="--c:#1E1428" aria-label="#1E1428, ink 3"></button><button class="sw" type="button" data-r="ink" data-h="#2C1C33" style="--c:#2C1C33" aria-label="#2C1C33, ink 4"></button></div></div>
-            <div class="pal-r"><span>stone</span><div><button class="sw" type="button" data-r="stone" data-h="#3A2A3C" style="--c:#3A2A3C" aria-label="#3A2A3C, stone 1"></button><button class="sw" type="button" data-r="stone" data-h="#4C3742" style="--c:#4C3742" aria-label="#4C3742, stone 2"></button><button class="sw" type="button" data-r="stone" data-h="#5E4548" style="--c:#5E4548" aria-label="#5E4548, stone 3"></button><button class="sw" type="button" data-r="stone" data-h="#71564E" style="--c:#71564E" aria-label="#71564E, stone 4"></button><button class="sw" type="button" data-r="stone" data-h="#8A6A56" style="--c:#8A6A56" aria-label="#8A6A56, stone 5"></button><button class="sw" type="button" data-r="stone" data-h="#A6845F" style="--c:#A6845F" aria-label="#A6845F, stone 6"></button></div></div>
-            <div class="pal-r"><span>skin</span><div><button class="sw" type="button" data-r="skin" data-h="#A98B6B" style="--c:#A98B6B" aria-label="#A98B6B, skin 1"></button><button class="sw" type="button" data-r="skin" data-h="#C9A97B" style="--c:#C9A97B" aria-label="#C9A97B, skin 2"></button><button class="sw" type="button" data-r="skin" data-h="#E3CDA4" style="--c:#E3CDA4" aria-label="#E3CDA4, skin 3"></button><button class="sw" type="button" data-r="skin" data-h="#F2E3C6" style="--c:#F2E3C6" aria-label="#F2E3C6, skin 4"></button></div></div>
-            <div class="pal-r"><span>blood</span><div><button class="sw" type="button" data-r="blood" data-h="#7E2E34" style="--c:#7E2E34" aria-label="#7E2E34, blood 1"></button><button class="sw" type="button" data-r="blood" data-h="#B2403F" style="--c:#B2403F" aria-label="#B2403F, blood 2"></button><button class="sw" type="button" data-r="blood" data-h="#D66A51" style="--c:#D66A51" aria-label="#D66A51, blood 3"></button></div></div>
-            <div class="pal-r"><span>steelblu</span><div><button class="sw" type="button" data-r="steelblu" data-h="#3C4E78" style="--c:#3C4E78" aria-label="#3C4E78, steelblu 1"></button><button class="sw" type="button" data-r="steelblu" data-h="#5A78B0" style="--c:#5A78B0" aria-label="#5A78B0, steelblu 2"></button><button class="sw" type="button" data-r="steelblu" data-h="#8FB0DC" style="--c:#8FB0DC" aria-label="#8FB0DC, steelblu 3"></button></div></div>
-            <div class="pal-r"><span>ember</span><div><button class="sw" type="button" data-r="ember" data-h="#E0873A" style="--c:#E0873A" aria-label="#E0873A, ember 1"></button><button class="sw" type="button" data-r="ember" data-h="#F5C05C" style="--c:#F5C05C" aria-label="#F5C05C, ember 2"></button><button class="sw" type="button" data-r="ember" data-h="#FFE9A8" style="--c:#FFE9A8" aria-label="#FFE9A8, ember 3"></button></div></div>
-            <div class="pal-r"><span>poison</span><div><button class="sw" type="button" data-r="poison" data-h="#3C6B45" style="--c:#3C6B45" aria-label="#3C6B45, poison 1"></button><button class="sw" type="button" data-r="poison" data-h="#6FA84E" style="--c:#6FA84E" aria-label="#6FA84E, poison 2"></button><button class="sw" type="button" data-r="poison" data-h="#A8D96B" style="--c:#A8D96B" aria-label="#A8D96B, poison 3"></button></div></div>
-            <div class="pal-r"><span>arcane</span><div><button class="sw" type="button" data-r="arcane" data-h="#5B3A82" style="--c:#5B3A82" aria-label="#5B3A82, arcane 1"></button><button class="sw" type="button" data-r="arcane" data-h="#8A5FBF" style="--c:#8A5FBF" aria-label="#8A5FBF, arcane 2"></button><button class="sw" type="button" data-r="arcane" data-h="#C39BE8" style="--c:#C39BE8" aria-label="#C39BE8, arcane 3"></button></div></div>
-            <div class="pal-r"><span>steel</span><div><button class="sw" type="button" data-r="steel" data-h="#5A6672" style="--c:#5A6672" aria-label="#5A6672, steel 1"></button><button class="sw" type="button" data-r="steel" data-h="#93A0AE" style="--c:#93A0AE" aria-label="#93A0AE, steel 2"></button><button class="sw" type="button" data-r="steel" data-h="#CBD6E2" style="--c:#CBD6E2" aria-label="#CBD6E2, steel 3"></button></div></div>
-          </div>
-          <p class="legend-row"><span>Outlined: base ramp</span><span>Gold ring + %: accent quota</span><span>Struck: forbidden</span><span>R: reserved role</span></p>
-        </div>
-        <div class="pal-i" aria-live="polite">
-          <div class="card" data-bio><h4>Dark Fantasy 32 // all colours</h4><p class="small">9 ramps, light from the upper left, a selective 1 px #0B0710 outline and no anti-aliasing.</p></div>
-          <div class="card" data-pick><h4>Selected colour</h4><p class="small">Click a swatch to see its ramp and biome role, then copy its hex.</p></div>
-        </div>
-      </div>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-label="Next project" style="padding:0">
-  <div class="wrap next"><span class="eye" style="margin:0">Case study 02</span><a class="big" href="../openstrut/">Next: OpenStrut V2 <span aria-hidden="true">&#8594;</span></a></div>
-</section>
+<nav class="next os" aria-label="Next product"><a href="../openstrut/"><span class="mu">Next</span><br><span class="dis">OpenStrut <span aria-hidden="true">&#8594;</span></span></a></nav>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <span lang="pt-BR">PRAISE THE CODE, estúdio independente de software e jogos em São Paulo. CNPJ 58.830.051/0001-20. Visitas contadas sem cookies e sem guardar IP.</span>
-  <span class="co"><a href="mailto:contato@praisetc.com">contato@praisetc.com</a> · 23°33'S 46°38'W</span>
-</div></footer>
+<footer class="foot">
+  <p lang="pt-BR">PRAISE THE CODE, estúdio independente de software e jogos em São Paulo. <span class="nb">CNPJ 58.830.051/0001-20.</span> Visitas contadas sem cookies e sem guardar IP.</p>
+  <nav aria-label="Pages"><a href="../../">Home</a><a href="../dawnbringer/" aria-current="page">Dawnbringer</a><a href="../openstrut/">OpenStrut</a><a href="../surto/">Surto</a><a href="../engineering/">Studio</a></nav>
+</footer>
 </body>
 </html>

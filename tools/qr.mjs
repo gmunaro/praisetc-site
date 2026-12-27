@@ -4,11 +4,12 @@
 // Each URL gets the Pulse tag ?s=praisetc&m=qr added to its query, so the counter tells QR visits
 // apart from clicks. Add a line to QRS when a page links to another phone page; the script prints the
 // size each <img class="qr-code"> needs.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { encode } from 'uqr';
 
+const { url } = JSON.parse(readFileSync(new URL('facts.json', import.meta.url), 'utf8'));
 const QRS = [
-  { file: 'dawnbringer-beta.svg', url: 'https://dawnbringergame.com/beta/' },
+  { file: 'dawnbringer-beta.svg', url: url['db.android'] },
 ];
 const TAG = { s: 'praisetc', m: 'qr' };
 

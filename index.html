@@ -1,279 +1,101 @@
 <!doctype html>
-<html lang="en" data-world="studio">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ptc-theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Praise The Code (PTC): software and game engineering studio</title>
-<meta name="description" content="Praise The Code is an independent software and game studio in São Paulo, Brazil. Makers of Dawnbringer, a deterministic roguelike, and OpenStrut V2, a structural engineering web app.">
+<title>Praise The Code: games and engineering software from São Paulo</title>
+<meta name="description" content="Praise The Code is an independent studio in São Paulo, Brazil. We make Dawnbringer, a dark fantasy roguelike, OpenStrut, a free app that calculates concrete buildings, and Surto, a zombie strategy game in real cities.">
 <link rel="canonical" href="https://praisetc.com/">
-<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Praise The Code">
 <meta property="og:title" content="Praise The Code">
-<meta property="og:description" content="Independent software and game studio in São Paulo, Brazil. Makers of Dawnbringer and OpenStrut V2.">
+<meta property="og:description" content="Games and engineering software from São Paulo: Dawnbringer, OpenStrut and Surto.">
 <meta property="og:url" content="https://praisetc.com/">
-<meta property="og:image" content="https://praisetc.com/assets/og.png">
+<meta property="og:image" content="https://praisetc.com/assets/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
-<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PRAISE THE CODE","alternateName":["PTC","PraiseTC"],"url":"https://praisetc.com/","logo":"https://praisetc.com/assets/apple-touch-icon.png","email":"contato@praisetc.com","foundingDate":"2025-01","taxID":"58.830.051/0001-20","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.linkedin.com/company/praisetc","https://github.com/praisetcdev","https://www.youtube.com/@praisetc","https://bsky.app/profile/praisetc.bsky.social"]}</script>
 </head>
 <body>
-<div class="atmo" aria-hidden="true"><i class="a-st"></i><i class="a-db"></i><i class="a-os"></i><i class="a-su"></i></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><span class="prog" aria-hidden="true"></span><div class="wrap">
-  <a class="brand" href="./" aria-label="Praise The Code, overview"><img class="theme-dark" src="assets/mark-dark.svg" width="32" height="32" alt="ptc_ mark"><img class="theme-light" src="assets/mark-light.svg" width="32" height="32" alt="ptc_ mark"><span>Praise The Code</span></a>
-  <nav class="links" aria-label="Main"><a href="./" aria-current="page">Overview</a><a href="projects/dawnbringer/">Dawnbringer</a><a href="projects/openstrut/">OpenStrut</a><a href="projects/surto/">Surto</a><a href="projects/engineering/">Engineering</a></nav>
-  <button class="world-pill" type="button" aria-label="Visual world: studio. Go to the next section"><i aria-hidden="true"></i><span>STUDIO</span></button>
-  <button class="tog" type="button" aria-pressed="false"><i aria-hidden="true"></i>Dark</button>
-</div></header>
-
 <main id="main">
-<section class="hero" data-world-section="studio">
-  <div class="wrap hero-g">
-    <div class="rule">
-      <p class="eye">23°33'S 46°38'W <b>//</b> Est. 2025 <b>//</b> praisetc.com</p>
-      <h1>Praise The Code<span class="blink">_</span></h1>
-      <p class="lead">Independent software and game studio in São Paulo. We ship a deterministic roguelike and a structural engineering web app.</p>
-      <div class="acts">
-        <a class="btn p" href="#work">Selected work <span class="ar" aria-hidden="true">&#8595;</span></a>
-        <a class="btn" href="mailto:contato@praisetc.com">contato@praisetc.com</a>
-      </div>
-    </div>
-    <aside class="card cut" aria-label="Studio sheet">
-      <img class="mark theme-dark" src="assets/mark-dark.svg" width="72" height="72" alt="ptc_ mark on Carbon Zinc">
-      <img class="mark theme-light" src="assets/mark-light.svg" width="72" height="72" alt="ptc_ mark on Warm Concrete">
-      <dl class="spec">
-        <dt>Company</dt><dd>PRAISE THE CODE</dd>
-        <dt>Location</dt><dd>São Paulo, SP, Brazil</dd>
-        <dt>Founded</dt><dd>January 2025</dd>
-        <dt>Products</dt><dd>Dawnbringer, OpenStrut V2</dd>
-        <dt>This page</dt><dd>0 frameworks, 0 webfonts, 0 third-party requests on load</dd>
-      </dl>
-    </aside>
-  </div>
-  <div class="wrap">
-    <ul class="tele" aria-label="Measured numbers">
-      <li><b data-count="0">0</b><span>random calls in the battle engine</span><small>Dawnbringer</small></li>
-      <li><b data-count="12">12</b><span>screen formats played by test bots</span><small>Dawnbringer</small></li>
-      <li><b data-count="25" data-suffix=" KB">25 KB</b><span>to export IFC, loaded on demand</span><small>OpenStrut V2</small></li>
-      <li><b data-count="14">14</b><span>shipped locales</span><small>Dawnbringer</small></li>
-      <li><b data-count="0">0</b><span>third-party requests on load</span><small>praisetc.com</small></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="work" aria-labelledby="p1" data-world-section="dawnbringer">
-  <div class="wrap">
-    <div class="proj-h"><span class="idx" aria-hidden="true">01</span><div><p class="eye">Game <b>//</b> Godot 4.5 <b>//</b> GDScript</p><h2 id="p1">Dawnbringer</h2></div></div>
-    <div class="proj-g">
-      <div>
-        <div class="tabs" role="tablist" aria-label="Dawnbringer media">
-          <button type="button" role="tab" id="t-db1" aria-controls="p-db1" aria-selected="true">Concept art</button>
-          <button type="button" role="tab" id="t-db2" aria-controls="p-db2" aria-selected="false" tabindex="-1">v0.9 lighting loop</button>
-        </div>
-        <div class="frame">
-          <div id="p-db1" role="tabpanel" aria-labelledby="t-db1">
-            <div class="lantern" data-lantern><img src="assets/showcase/dawnbringer-concept.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Dawnbringer R4 concept art: a knight with a lantern and a red cape faces the Charnel Maw across flooded ruins under a broken eclipse."><span class="glow" aria-hidden="true"></span><span class="tagline">R4 CONCEPT ART</span></div>
-          </div>
-          <div id="p-db2" role="tabpanel" aria-labelledby="t-db2" hidden>
-            <div class="stage" data-vid>
-              <video width="960" height="540" poster="assets/showcase/dawnbringer-v09-poster.webp" muted loop playsinline preload="metadata" aria-label="v0.9 combat loop in Godot 4.5: the Ironbound Penitent fights the Charnel Maw with dynamic lighting on high."><source src="assets/showcase/dawnbringer-v09-loop.mp4" type="video/mp4"><source src="assets/showcase/dawnbringer-v09-loop.webm" type="video/webm"></video>
-              <span class="badge"><i></i>v0.9 DEV // DYNAMIC LIGHTING</span>
-              <div class="vid-ctl"><button type="button" data-play>Play</button></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <p class="thesis">A dark-fantasy roguelike auto-battler whose integer-only battle engine replays every fight the same way on every device.</p>
-        <dl class="kv">
-          <dt>Live</dt><dd>v0.7.2 demo on Windows, macOS and Linux, plus an Android closed test</dd>
-          <dt>Next</dt><dd>v0.9 dynamic lighting, in development</dd>
-          <dt>PvP</dt><dd>Async, verified by replay, no game server; off in v0.7.2</dd>
-          <dt>Tests</dt><dd>Six layers, from a 2-minute rules check to bots playing from screenshots</dd>
-        </dl>
-        <div class="acts"><a class="btn p" href="projects/dawnbringer/">Explore case study <span class="ar" aria-hidden="true">&#8594;</span></a><a class="btn ext" href="https://dawnbringergame.com/">dawnbringergame.com</a></div>
-      </div>
-    </div>
-    <div class="orbit" data-orbit>
-      <div class="orbit-wrap"><div class="orbit-stage">
-        <div class="orb-ring r1">
-          <span class="orb-arm" style="--a:-120deg"><button class="orb" type="button" data-k="02" data-icon="prism" data-name="GLSL" data-sub="Crisp pixels" data-d="2x pixel art at 1080p or on a phone gets uneven texels. A sharp-bilinear shader keeps each texel the same size.">02</button></span>
-          <span class="orb-arm" style="--a:-8deg"><button class="orb" type="button" data-k="03" data-icon="hooks" data-name="Python" data-sub="Art + sound gen" data-d="Sprites are redrawn at 2x by scripts, never upscaled, and every sound is synthesized from a seed, with no samples.">03</button></span>
-          <span class="orb-arm" style="--a:130deg"><button class="orb" type="button" data-k="04" data-icon="braces" data-name="JSON · CSV" data-sub="14 locales" data-d="Content is pure data, and every string ships in 14 locales.">04</button></span>
-        </div>
-        <div class="orb-ring r2">
-          <span class="orb-arm" style="--a:-35deg"><button class="orb" type="button" data-k="05" data-icon="ts" data-name="TypeScript" data-sub="Async PvP" data-d="A lab bot replays each weekly challenge before it reaches the board, so PvP needs no game server. Off in v0.7.2.">05</button></span>
-        </div>
-        <button class="orb-hub" type="button" data-k="01" data-icon="cube" data-name="GDScript" data-sub="Battle engine" data-d="Integer math and no randomness: the same inputs always give the same fight, so forecasts match and any run can be replayed.">01 GDScript</button>
-        <button class="orb-tog" type="button" aria-pressed="false" aria-label="Pause the orbit">Pause</button>
-      </div></div>
-      <div class="orbit-panel">
-        <p class="eye">Dawnbringer stack <b>//</b> 5 languages</p>
-        <div class="orb-chips" role="group" aria-label="Dawnbringer stack nodes" style="--rows:3"></div>
-        <p class="const-out" aria-live="polite"><b data-o="t">01 // GDScript // Battle engine</b><span data-o="d">Integer math and no randomness: the same inputs always give the same fight, so forecasts match and any run can be replayed.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec cv" aria-labelledby="p2" data-world-section="openstrut">
-  <div class="wrap">
-    <div class="proj-h"><span class="idx" aria-hidden="true">02</span><div><p class="eye">Engineering <b>//</b> TypeScript <b>//</b> GPL-3.0-or-later</p><h2 id="p2">OpenStrut V2</h2></div></div>
-    <div class="proj-g">
-      <div>
-        <div>
-          <div class="app" data-app data-src="https://gmunaro.github.io/openstrut/">
-            <div class="app-bar" hidden>
-              <p class="hint" aria-live="polite"></p>
-              <button type="button" data-act="fs">Fullscreen</button><button type="button" data-act="reload">Reload</button><a class="ext" href="https://gmunaro.github.io/openstrut/" target="_blank" rel="noopener">Open external</a><button type="button" data-act="close">Close</button>
-            </div>
-            <div class="app-frame">
-              <div class="app-face">
-                <p class="eye">Live app <b>//</b> tour starts in view</p>
-                <h3>The real OpenStrut V2, in this page</h3>
-                <p>The guided tour plays when this panel comes into view.</p>
-                <button class="btn p" type="button" data-demo="?embed=1" data-label="OpenStrut V2">Launch live OpenStrut V2</button>
-                <div class="recipes" role="group" aria-label="Live demos">
-                  <button type="button" data-auto data-demo="?exemplo=edificio&amp;aba=3d&amp;moldura=0&amp;painel=0&amp;cor=concreto&amp;camada=render,tour&amp;embed=1">Guided tour</button>
-                  <button type="button" data-demo="?exemplo=edificio&amp;aba=3d&amp;moldura=0&amp;painel=0&amp;explodido=1&amp;cor=nkPilares&amp;rampa=calor&amp;embed=1">Exploded Nk</button>
-                  <button type="button" data-demo="?exemplo=edificio&amp;aba=3d&amp;moldura=0&amp;painel=0&amp;cor=concreto&amp;camada=render,sequencia&amp;reproduzir=1&amp;embed=1">4D build sequence</button>
-                  <button type="button" data-demo="?exemplo=edificio&amp;aba=3d&amp;moldura=0&amp;painel=0&amp;cor=concreto&amp;foco=pilar~1%C2%BA%20pavimento~P6&amp;camada=render,armadura&amp;embed=1">Rebar in 3D</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <p class="thesis">A free, offline-first web app that designs reinforced-concrete buildings in the browser under NBR 6118:2023 and NB-1/78.</p>
-        <p class="warn mini"><b>Engineering notice.</b> A licensed structural engineer must review every result before use.</p>
-        <dl class="kv">
-          <dt>Codes</dt><dd>NBR 6118:2023, plus NB-1/78 as the 1991 original or corrected</dd>
-          <dt>Parity</dt><dd>NB-1/78 in Float32, checked against the 1991 binary in DOSBox-X</dd>
-          <dt>IFC4</dt><dd>25 KB writer, no dependencies, loaded only on export</dd>
-          <dt>Tests</dt><dd>Expected values from published examples, never its own output</dd>
-        </dl>
-        <div class="acts"><a class="btn p" href="projects/openstrut/">Explore case study <span class="ar" aria-hidden="true">&#8594;</span></a><a class="btn ext" href="https://gmunaro.github.io/openstrut/">Live app</a><a class="btn ext" href="https://github.com/gmunaro/openstrut">GitHub</a></div>
-      </div>
-    </div>
-    <div class="orbit" data-orbit>
-      <div class="orbit-wrap"><div class="orbit-stage">
-        <div class="orb-ring r1">
-          <span class="orb-arm" style="--a:-105deg"><button class="orb" type="button" data-k="02" data-icon="layers" data-name="React TSX" data-sub="Offline app" data-d="A PWA that runs in the browser with no server: draw the plan, read forces and print reports, even offline.">02</button></span>
-          <span class="orb-arm" style="--a:-5deg"><button class="orb" type="button" data-k="03" data-icon="axes" data-name="WebGL · 3D" data-sub="Exploded Nk" data-d="The exploded 3D view colours each column by axial load and cuts any floor, so load paths are visible, not buried in tables.">03</button></span>
-          <span class="orb-arm" style="--a:75deg"><button class="orb" type="button" data-k="04" data-icon="square" data-name="SVG CAD" data-sub="2D plan" data-d="Draw the slabs; beams appear on their edges and columns at crossings, with colours for warnings and failures.">04</button></span>
-        </div>
-        <div class="orb-ring r2">
-          <span class="orb-arm" style="--a:-27deg"><button class="orb" type="button" data-k="05" data-icon="bim" data-name="IFC4 STEP" data-sub="BIM export" data-d="A 25 KB writer replaces a 1.6 MB WebAssembly download, and fixed IDs keep BIM review comments attached after each re-export.">05</button></span>
-          <span class="orb-arm" style="--a:152deg"><button class="orb" type="button" data-k="06" data-icon="floppy" data-name="QuickBASIC" data-sub="1991 oracle" data-d="Original mode matches the 1991 program number for number, Float32 rounding included, checked against the real binary in DOSBox-X.">06</button></span>
-        </div>
-        <button class="orb-hub" type="button" data-k="01" data-icon="ts" data-name="TypeScript" data-sub="Design engine" data-d="Pure TypeScript with no UI code runs NBR 6118:2023 and NB-1/78, the latter as the 1991 original or with its defects fixed.">01 TypeScript</button>
-        <button class="orb-tog" type="button" aria-pressed="false" aria-label="Pause the orbit">Pause</button>
-      </div></div>
-      <div class="orbit-panel">
-        <p class="eye">OpenStrut V2 stack <b>//</b> 8 languages and formats</p>
-        <div class="orb-chips" role="group" aria-label="OpenStrut stack nodes" style="--rows:3"></div>
-        <p class="const-out" aria-live="polite"><b data-o="t">01 // TypeScript // Design engine</b><span data-o="d">Pure TypeScript with no UI code runs NBR 6118:2023 and NB-1/78, the latter as the 1991 original or with its defects fixed.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec cv" aria-labelledby="p3" data-world-section="surto">
-  <div class="wrap">
-    <div class="proj-h"><span class="idx" aria-hidden="true">03</span><div><p class="eye">Game <b>//</b> Rust <b>//</b> wgpu</p><h2 id="p3">Surto</h2></div></div>
-    <div class="proj-g">
-      <div>
-        <figure class="frame"><img src="assets/showcase/surto-outbreak.webp" width="960" height="540" loading="lazy" decoding="async" alt="Surto capture: downtown São Paulo seen from above, with muted brown and blue buildings. Two streets are filled with pink and red dots of infected people, and a counter of infected by stage sits in the corner."><figcaption><b>Development capture //</b> An outbreak spreading through a chunk of downtown São Paulo.</figcaption></figure>
-      </div>
-      <div>
-        <p class="thesis">A strategy game about outbreaks in real cities: on one shared world map, the Plague (the pathogen) and the Defense (the city) fight each other in PvP over every chunk of the map.</p>
-        <dl class="kv">
-          <dt>Status</dt><dd>In testing, a development build; Surto is a working title</dd>
-          <dt>Sim</dt><dd>Deterministic Rust core that runs on the players' devices, with the same result on x86-64, ARM64 and wasm</dd>
-          <dt>Client</dt><dd>Own Rust engine on wgpu, winit and egui, the same code on Windows and Android</dd>
-          <dt>World</dt><dd>World server on a Cloudflare Worker</dd>
-          <dt>Platforms</dt><dd>Windows (zip) and Android (APK or Google Play internal test)</dd>
-          <dt>Site</dt><dd>The game site and the install guide are in Portuguese</dd>
-        </dl>
-        <div class="acts"><a class="btn p" href="projects/surto/">Explore case study <span class="ar" aria-hidden="true">&#8594;</span></a><a class="btn ext" href="https://gmunaro.github.io/surto-jogo/" hreflang="pt-BR">Play Surto</a><a class="btn ext" href="https://gmunaro.github.io/surto-jogo/instalar.html" hreflang="pt-BR">How to install</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec cv" aria-labelledby="p4" data-world-section="studio">
-  <div class="wrap">
-    <div class="proj-h"><span class="idx" aria-hidden="true">04</span><div><p class="eye">Studio <b>//</b> verification <b>//</b> visual system</p><h2 id="p4">Engineering</h2></div></div>
-    <figure class="frame"><a href="projects/engineering/"><img src="assets/banner-ptc.svg" width="1128" height="191" loading="lazy" decoding="async" alt="Praise The Code banner: orange rule, the modular praise.tc_ signature and the line Software, Tools, Games, São Paulo."></a></figure>
-    <div class="cards c2" style="margin-top:22px">
-      <article class="card cut"><p class="eye">Rule 01</p><h3>Deterministic cores</h3><p>Integer clocks and seeded generators: a fight replays identically on any device, and a seed rebuilds the same sound.</p></article>
-      <article class="card cut"><p class="eye">Rule 02</p><h3>Independent oracles</h3><p>Expected values come from published examples and the 1991 program, so a bug cannot grade itself.</p></article>
-      <article class="card cut"><p class="eye">Rule 03</p><h3>Byte budgets</h3><p>Every format has a size limit. IFC export adds 25 KB instead of 1.6 MB.</p></article>
-      <article class="card cut"><p class="eye">Rule 04</p><h3>Generated assets</h3><p>Sprites and brand files rebuild from scripts, so no asset depends on a hand edit.</p></article>
-    </div>
-    <div class="acts" style="margin-top:22px"><a class="btn p" href="projects/engineering/">Explore craft &amp; tokens <span class="ar" aria-hidden="true">&#8594;</span></a></div>
-    <div class="orbit" data-orbit>
-      <div class="orbit-wrap"><div class="orbit-stage">
-        <div class="orb-ring r1">
-          <span class="orb-arm" style="--a:-100deg"><button class="orb" type="button" data-k="02" data-icon="hex" data-name="Node ESM" data-sub="Brand build" data-d="A script rebuilds every brand SVG and PNG from the colour tokens, then fails if a size or a text margin is off.">02</button></span>
-        </div>
-        <div class="orb-ring r2">
-          <span class="orb-arm" style="--a:-20deg"><button class="orb" type="button" data-k="03" data-icon="reticle" data-name="Python" data-sub="Visual QA" data-d="Each page is checked in both themes at desktop and phone width; overflow or layout shift fails the release.">03</button></span>
-          <span class="orb-arm" style="--a:160deg"><button class="orb" type="button" data-k="04" data-icon="kv" data-name="JSON" data-sub="Contrast tokens" data-d="Each colour stores its measured contrast and WCAG grade, so weak pairs are caught before use.">04</button></span>
-        </div>
-        <button class="orb-hub" type="button" data-k="01" data-icon="code" data-name="HTML · CSS" data-sub="Zero-dep UI" data-d="Hand-written pages, one stylesheet and one script. No framework or webfont, and no third party sees a visit on load.">01 HTML · CSS</button>
-        <button class="orb-tog" type="button" aria-pressed="false" aria-label="Pause the orbit">Pause</button>
-      </div></div>
-      <div class="orbit-panel">
-        <p class="eye">Studio tooling <b>//</b> 4 tools</p>
-        <div class="orb-chips" role="group" aria-label="Studio tooling nodes" style="--rows:2"></div>
-        <p class="const-out" aria-live="polite"><b data-o="t">01 // HTML · CSS // Zero-dep UI</b><span data-o="d">Hand-written pages, one stylesheet and one script. No framework or webfont, and no third party sees a visit on load.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec cv" id="contact" aria-labelledby="c1" data-world-section="studio">
-  <div class="wrap contact">
+<section class="first" aria-label="Praise The Code">
+  <div class="who">
+    <img class="mark" src="assets/mark-transparent.svg" width="150" height="150" alt="">
     <div>
-      <p class="eye">Contact <b>//</b> profiles</p>
-      <h2 id="c1">Talk to the studio</h2>
-      <ul class="rows">
-        <li><span>Email</span><a href="mailto:contato@praisetc.com">contato@praisetc.com</a></li>
-        <li><span>LinkedIn</span><a href="https://www.linkedin.com/company/praisetc">linkedin.com/company/praisetc</a></li>
-        <li><span>GitHub</span><a href="https://github.com/praisetcdev">github.com/praisetcdev</a></li>
-        <li><span>YouTube</span><a href="https://www.youtube.com/@praisetc">youtube.com/@praisetc</a></li>
-        <li><span>Bluesky</span><a href="https://bsky.app/profile/praisetc.bsky.social">praisetc.bsky.social</a></li>
-      </ul>
+      <h1>Praise <br>The <br>Code<i class="cur" aria-hidden="true"></i></h1>
+      <p>We make games and engineering software in São&nbsp;Paulo.</p>
     </div>
-    <div>
-      <p class="eye">Company <b>//</b> registration</p>
-      <h2>Company</h2>
-      <ul class="rows">
-        <li><span>Name</span><span class="v">PRAISE THE CODE</span></li>
-        <li><span>Brand</span><span class="v">PTC / PraiseTC</span></li>
-        <li><span>CNPJ</span><span class="v mono">58.830.051/0001-20</span></li>
-        <li><span>Location</span><span class="v">São Paulo, SP, Brazil</span></li>
-        <li><span>Coordinates</span><span class="v mono">23°33'S 46°38'W</span></li>
-      </ul>
-    </div>
+    <nav aria-label="Studio"><a class="lk" href="projects/engineering/"><span>Studio</span></a><a class="lk" href="#contact"><span>Contact</span></a></nav>
   </div>
+  <a class="f f1" data-url="db.download" href="https://dawnbringergame.com/download/">
+    <img src="assets/art/db-strip.webp" width="940" height="940" fetchpriority="high" alt="A hunter in a red cape holds up a lantern under a violet sky.">
+    <div><h2>Dawnbringer<i class="cur" aria-hidden="true"></i></h2><p>Dark fantasy roguelike.</p><span class="to">Play the free demo <span aria-hidden="true">&#8594;</span></span></div>
+  </a>
+  <a class="f f2 os" href="https://gmunaro.github.io/openstrut/">
+    <img src="assets/art/os-building.webp" width="680" height="992" alt="3D model of a nine-level concrete frame, from OpenStrut.">
+    <div><h2>OpenStrut<i class="cur" aria-hidden="true"></i></h2><p>Calculates concrete buildings.</p><span class="to">Open the free app <span aria-hidden="true">&#8594;</span></span></div>
+  </a>
+  <a class="f f3 su" href="https://gmunaro.github.io/surto-jogo/" hreflang="pt-BR">
+    <img src="assets/art/surto-strip.webp" width="880" height="1080" alt="A red crowd of zombies fills a crossing between city blocks.">
+    <div><h2>Surto<i class="cur" aria-hidden="true"></i></h2><p>Zombies in a real city.</p><span class="to">See the test build <span aria-hidden="true">&#8594;</span></span></div>
+  </a>
+</section>
+
+<section class="sp db" aria-labelledby="h-db">
+  <div class="tx">
+    <img class="logo" src="assets/art/db-logo.webp" width="760" height="175" loading="lazy" alt="Dawnbringer">
+    <h2 class="say" id="h-db">Choose your fights. Death takes everything you carry.</h2>
+    <p class="lead mu">A dark fantasy roguelike auto-battler. Fights play out on their own, with no dice: the same build against the same foe always ends the same way.</p>
+    <div class="go"><a class="bt" data-url="db.download" href="https://dawnbringergame.com/download/">Play the free demo</a><a class="lk" href="projects/dawnbringer/"><span>How it’s made</span></a></div>
+    <p class="fine"><span data-fact="db.platforms">Windows, macOS and Linux</span>. <span data-fact="db.android">Free test on Android</span>.</p>
+  </div>
+  <div class="im"><img src="assets/art/db-fight.webp" width="1200" height="745" loading="lazy" alt="Game scene: the Orchard Eater, a giant in frozen planks and a crown of branches, swings its club at a hunter with a crossbow." style="object-position:38% 50%"></div>
+</section>
+
+<section class="sp rev os" aria-labelledby="h-os">
+  <div class="tx">
+    <h2 class="name" id="h-os">OpenStrut<i class="cur" aria-hidden="true"></i></h2>
+    <p class="say dis">Draw the floor plan. See the load on every column.</p>
+    <p class="lead mu">A free web app that calculates the slabs, beams and columns of a concrete building under the Brazilian code, NBR&nbsp;6118:2023. It works offline.</p>
+    <div class="go"><a class="bt" href="https://gmunaro.github.io/openstrut/">Open the free app</a><a class="lk" href="projects/openstrut/"><span>How it works</span></a></div>
+    <p class="warn"><b>Engineering notice.</b> A licensed structural engineer must review every result before use.</p>
+    <p class="fine">In Portuguese. Source code under GPL-3.0.</p>
+  </div>
+  <div class="im fit"><img src="assets/art/os-nk.webp" width="620" height="1360" loading="lazy" alt="OpenStrut’s exploded view of a building: each column is coloured by its load, from blue at the top to orange at the base."></div>
+</section>
+
+<section class="sp su" aria-labelledby="h-su">
+  <div class="tx">
+    <h2 class="name" id="h-su">Surto<i class="cur" aria-hidden="true"></i></h2>
+    <p class="say dis">Zombies, on streets that exist.</p>
+    <p class="lead mu">A real-time strategy game. One player spreads zombies through a real city, the other tries to hold it, and every resident is simulated.</p>
+    <div class="go"><a class="bt" href="https://gmunaro.github.io/surto-jogo/" hreflang="pt-BR">See the test build</a><a class="lk" href="projects/surto/"><span>How it works</span></a></div>
+    <p class="fine">In testing on Windows and Android, in Portuguese. Surto is a working title.</p>
+  </div>
+  <div class="im"><img src="assets/art/surto-day.webp" srcset="assets/art/surto-day-s.webp 960w, assets/art/surto-day.webp 1600w" sizes="(max-width:800px) 135vw, 100vw" width="1600" height="900" loading="lazy" alt="Surto seen from above: zombies in red and pink pour down a street between apartment blocks." style="object-position:22% 50%"></div>
+</section>
+
+<section class="ends" id="contact" aria-labelledby="h-c">
+  <h2 id="h-c">An independent studio in São&nbsp;Paulo</h2>
+  <p class="lead mu">Praise The Code was founded in January 2025. Read <a class="txl" href="projects/engineering/">how we build</a>, or write to us.</p>
+  <a class="mail dis" href="mailto:contato@praisetc.com">contato@praisetc.com</a>
+  <nav aria-label="Profiles"><a class="txl" href="https://www.linkedin.com/company/praisetc">LinkedIn</a><a class="txl" href="https://github.com/praisetcdev">GitHub</a><a class="txl" href="https://www.youtube.com/@praisetc">YouTube</a><a class="txl" href="https://bsky.app/profile/praisetc.bsky.social">Bluesky</a></nav>
 </section>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <span lang="pt-BR">PRAISE THE CODE, estúdio independente de software e jogos em São Paulo. CNPJ 58.830.051/0001-20. Visitas contadas sem cookies e sem guardar IP.</span>
-  <span class="co">23°33'S 46°38'W</span>
-</div></footer>
+<footer class="foot">
+  <p lang="pt-BR">PRAISE THE CODE, estúdio independente de software e jogos em São Paulo. <span class="nb">CNPJ 58.830.051/0001-20.</span> Visitas contadas sem cookies e sem guardar IP.</p>
+  <nav aria-label="Pages"><a href="./">Home</a><a href="projects/dawnbringer/">Dawnbringer</a><a href="projects/openstrut/">OpenStrut</a><a href="projects/surto/">Surto</a><a href="projects/engineering/">Studio</a></nav>
+</footer>
 </body>
 </html>
