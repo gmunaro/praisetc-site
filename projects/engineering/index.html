@@ -1,141 +1,66 @@
 <!doctype html>
-<html lang="en" data-world="studio" data-fixed>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ptc-theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Engineering craft and the Terminal PTC visual system | Praise The Code</title>
-<meta name="description" content="The rules behind Praise The Code's software: deterministic cores, independent oracles, byte budgets and generated assets, plus this site's build budget and a live WCAG contrast inspector.">
+<title>How we build | Praise The Code</title>
+<meta name="description" content="How Praise The Code works: results that repeat, answers checked against outside sources, small downloads and credits for everything. Plus how this site is made.">
 <link rel="canonical" href="https://praisetc.com/projects/engineering/">
-<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Praise The Code">
-<meta property="og:title" content="Engineering craft and visual system">
-<meta property="og:description" content="Deterministic cores, independent oracles, byte budgets, generated assets and the Terminal PTC identity.">
+<meta property="og:title" content="How we build">
+<meta property="og:description" content="Results that repeat, outside answers, small downloads and credits for everything.">
 <meta property="og:url" content="https://praisetc.com/projects/engineering/">
-<meta property="og:image" content="https://praisetc.com/assets/og.png">
+<meta property="og:image" content="https://praisetc.com/assets/og-studio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<div class="atmo" aria-hidden="true"><i class="a-st"></i><i class="a-db"></i><i class="a-os"></i></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><span class="prog" aria-hidden="true"></span><div class="wrap">
-  <a class="brand" href="../../" aria-label="Praise The Code, overview"><img class="theme-dark" src="../../assets/mark-dark.svg" width="32" height="32" alt="ptc_ mark"><img class="theme-light" src="../../assets/mark-light.svg" width="32" height="32" alt="ptc_ mark"><span>Praise The Code</span></a>
-  <nav class="links" aria-label="Main"><a href="../../">Overview</a><a href="../dawnbringer/">Dawnbringer</a><a href="../openstrut/">OpenStrut</a><a href="../surto/">Surto</a><a href="./" aria-current="page">Engineering</a></nav>
-  <span class="world-pill"><i aria-hidden="true"></i><span class="sr">Visual world: </span><span>STUDIO</span></span>
-  <button class="tog" type="button" aria-pressed="false"><i aria-hidden="true"></i>Dark</button>
-</div></header>
-
+<header class="top">
+  <a href="../../" aria-label="Praise The Code, home"><img src="../../assets/mark-transparent.svg" width="112" height="112" alt=""><span>Praise The Code</span></a>
+  <nav aria-label="Main"><a href="../dawnbringer/"><span>Dawnbringer</span></a><a href="../openstrut/"><span>OpenStrut</span></a><a href="../surto/"><span>Surto</span></a><a href="../engineering/" aria-current="page"><span>Studio</span></a></nav>
+</header>
 <main id="main">
-<section class="hero">
-  <div class="wrap">
-    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../">praisetc.com</a></li><li>Projects</li><li aria-current="page">Engineering</li></ol></nav>
-    <div class="rule">
-      <p class="eye">Case study 04 <b>//</b> verification <b>//</b> performance <b>//</b> identity</p>
-      <h1>Engineering craft<span>_</span></h1>
-      <p class="lead">Four rules shared by both products and this site, each with the source evidence behind it.</p>
-      <ul class="chips" aria-label="This site"><li>0 frameworks</li><li>0 webfonts</li><li>0 third-party requests on load</li><li>Sized images and video</li></ul>
-    </div>
-    <figure class="frame" style="margin-top:clamp(30px,4.5vw,52px)">
-      <img src="../../assets/banner-ptc.svg" width="1128" height="191" fetchpriority="high" decoding="async" alt="Praise The Code banner: orange rule, the modular praise.tc_ signature and the line Software, Tools, Games, São Paulo.">
-      <figcaption><b>Banner //</b> Generated from the colour tokens, like every brand file.</figcaption>
-    </figure>
-  </div>
+<section class="se" style="padding-top:clamp(150px,17vw,230px)">
+  <h1 style="font-size:clamp(44px,7.6vw,124px);letter-spacing:-.035em;line-height:.96;max-width:9em">We don’t grade our own work<i class="cur" aria-hidden="true"></i></h1>
+  <p class="lead mu" style="margin-top:30px;max-width:33em">Praise The Code makes two games and an engineering app. Four rules keep us honest.</p>
+  <div class="band" aria-hidden="true"><span><img src="../../assets/art/band-dawnbringer.webp" width="720" height="402" alt=""></span><span><img src="../../assets/art/band-openstrut.webp" width="720" height="409" alt=""></span><span><img src="../../assets/art/band-surto.webp" width="720" height="404" alt=""></span></div>
+  <article class="rule"><h2>The same input gives the same result</h2><div><p>In <a class="txl" href="../dawnbringer/">Dawnbringer</a>, a build against a foe always ends the same way. In <a class="txl" href="../surto/">Surto</a>, a PC and a phone simulate the same city and have to agree on every person.</p></div></article>
+  <article class="rule"><h2>The answer key comes from outside</h2><div><p><a class="txl" href="../openstrut/">OpenStrut</a> is tested against university examples and the program it descends from. A wrong formula can’t approve itself.</p></div></article>
+  <article class="rule"><h2>Small before clever</h2><div><p>OpenStrut exports a building to BIM with 21 KB of code, where the usual library takes 1.6 MB.</p></div></article>
+  <article class="rule"><h2>Say where it came from</h2><div><p>Dawnbringer lists what was made with AI and who recorded each sound. OpenStrut says which values are still unconfirmed. Surto names its map data.</p></div></article>
 </section>
 
-<section class="sec cv" id="stack" aria-labelledby="h-stack">
-  <div class="wrap">
-    <div class="sh"><p class="num">01 // Tooling</p><h2 id="h-stack">Studio tooling constellation</h2><p class="lead">The tools behind the brand, this site and the release checks. Select a node to read its role.</p></div>
-    <div class="orbit" data-orbit>
-      <div class="orbit-wrap"><div class="orbit-stage">
-        <div class="orb-ring r1">
-          <span class="orb-arm" style="--a:-100deg"><button class="orb" type="button" data-k="02" data-icon="hex" data-name="Node ESM" data-sub="Brand build" data-d="A script rebuilds every brand SVG and PNG from the colour tokens, then fails if a size or a text margin is off.">02</button></span>
-        </div>
-        <div class="orb-ring r2">
-          <span class="orb-arm" style="--a:-20deg"><button class="orb" type="button" data-k="03" data-icon="reticle" data-name="Python" data-sub="Visual QA" data-d="Each page is checked in both themes at desktop and phone width; overflow or layout shift fails the release.">03</button></span>
-          <span class="orb-arm" style="--a:160deg"><button class="orb" type="button" data-k="04" data-icon="kv" data-name="JSON" data-sub="Contrast tokens" data-d="Each colour stores its measured contrast and WCAG grade, so weak pairs are caught before use.">04</button></span>
-        </div>
-        <button class="orb-hub" type="button" data-k="01" data-icon="code" data-name="HTML · CSS" data-sub="Zero-dep UI" data-d="Hand-written pages, one stylesheet and one script. No framework or webfont, and no third party sees a visit on load.">01 HTML · CSS</button>
-        <button class="orb-tog" type="button" aria-pressed="false" aria-label="Pause the orbit">Pause</button>
-      </div></div>
-      <div class="orbit-panel">
-        <p class="eye">Studio tooling <b>//</b> 4 tools</p>
-        <div class="orb-chips" role="group" aria-label="Studio tooling nodes" style="--rows:2"></div>
-        <p class="const-out" aria-live="polite"><b data-o="t">01 // HTML · CSS // Zero-dep UI</b><span data-o="d">Hand-written pages, one stylesheet and one script. No framework or webfont, and no third party sees a visit on load.</span></p>
-      </div>
-    </div>
-  </div>
+<section class="se raise" aria-labelledby="h2">
+  <h2 id="h2">This site</h2>
+  <dl class="rows">
+    <div><dt>Made of</dt><dd>Handwritten HTML, one stylesheet (<span data-fact="site.css">19.5 KB</span>) and one script (<span data-fact="site.js">6.6 KB</span>). No framework.</dd></div>
+    <div><dt>On arrival</dt><dd>No request to another company. OpenStrut loads from its own address only when its panel opens.</dd></div>
+    <div><dt>Visits</dt><dd>Counted by our own counter, with no cookies and no stored IP.</dd></div>
+    <div><dt>Type</dt><dd>Anybody and Archivo, both under the SIL Open Font License.</dd></div>
+  </dl>
 </section>
 
-<section class="sec cv" id="rules" aria-labelledby="h-rules">
-  <div class="wrap">
-    <div class="sh"><p class="num">02 // Rules</p><h2 id="h-rules">Four engineering rules</h2><p class="lead">Each rule states what it prevents and what it buys.</p></div>
-    <div class="cards c2">
-      <article class="card cut"><p class="eye">Rule 01</p><h3>Deterministic cores</h3><ul class="dots"><li>Battles use an integer clock and no random calls, so a fight replays identically on any device.</li><li>Sound effects use a seeded generator, so a seed always rebuilds the same file.</li></ul></article>
-      <article class="card cut"><p class="eye">Rule 02</p><h3>Independent oracles</h3><ul class="dots"><li>OpenStrut checks against UNESP worked examples and the 1991 binary, so a wrong formula cannot pass.</li><li>Dawnbringer art tests fail any backdrop colour outside the locked palette.</li></ul></article>
-      <article class="card cut"><p class="eye">Rule 03</p><h3>Explicit byte budgets</h3><ul class="dots"><li>IFC export adds 25 KB, fetched on demand, where web-ifc needs a 1.6 MB download.</li><li>Sound is synthesized, not sampled, to halve its share of the 12 MB web budget.</li></ul></article>
-      <article class="card cut"><p class="eye">Rule 04</p><h3>Generated assets</h3><ul class="dots"><li>Brand SVGs and PNGs rebuild from the colour tokens, so one edit updates the set.</li><li>Dawnbringer sprites are redrawn at 2x by generators, never upscaled, so pixels stay crisp.</li></ul></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec cv" id="performance" aria-labelledby="h-perf">
-  <div class="wrap">
-    <div class="sh"><p class="num">03 // This site</p><h2 id="h-perf">Live build budget</h2><p class="lead">The page you are reading is the test case. Each row names the mechanism that keeps it true.</p></div>
-    <div class="card" style="padding:0;overflow-x:auto">
-      <table class="cmp perf">
-        <caption class="sr">Build budget of praisetc.com</caption>
-        <thead><tr><th scope="col">Budget</th><th scope="col">Value</th><th scope="col">Mechanism</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Frameworks</th><td>0</td><td>Hand-written HTML, one <code>site.css</code>, one deferred <code>site.js</code></td></tr>
-          <tr><th scope="row">Webfonts</th><td>0</td><td>Segoe UI or Inter; Cascadia Mono or the system mono</td></tr>
-          <tr><th scope="row">Third-party on load</th><td>0</td><td>The visit counter is first party (pulse.praisetc.com); the OpenStrut frame loads only when its panel scrolls into view</td></tr>
-          <tr><th scope="row">Layout shift</th><td>Reserved</td><td>Every image and video declares width and height</td></tr>
-          <tr><th scope="row">Motion</th><td>Mostly compositor</td><td>Orbits run on <code>transform</code>; all of it stops under Reduce motion</td></tr>
-          <tr><th scope="row">Video</th><td>On screen only</td><td><code>preload="metadata"</code>, paused when out of view</td></tr>
-          <tr><th scope="row">Stylesheet + script</th><td data-size>48.8 KB CSS + 35.0 KB JS</td><td>Uncompressed, measured on this V2 build</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="sec cv" id="identity" aria-labelledby="h-id">
-  <div class="wrap">
-    <div class="sh"><p class="num">04 // Identity</p><h2 id="h-id">Terminal PTC mark and contrast</h2><p class="lead">Four builds of the ptc_ mark, and a checker that computes each token pair of the three worlds live.</p></div>
-    <div class="marks">
-      <figure><img src="../../assets/mark-dark.svg" width="400" height="400" loading="lazy" decoding="async" alt="ptc_ mark on Carbon Zinc with a Signal Orange cursor."><figcaption class="cap"><b>Dark //</b> #FF5A1F</figcaption></figure>
-      <figure><img src="../../assets/mark-light.svg" width="400" height="400" loading="lazy" decoding="async" alt="ptc_ mark on Warm Concrete with a Deep Signal cursor."><figcaption class="cap"><b>Light //</b> #C43A0A</figcaption></figure>
-      <figure class="tr-d"><img src="../../assets/mark-transparent.svg" width="400" height="400" loading="lazy" decoding="async" alt="Transparent ptc_ mark for dark backgrounds."><figcaption class="cap" style="color:#8E95A2"><b style="color:#FF5A1F">Clear //</b> on dark</figcaption></figure>
-      <figure class="tr-l"><img src="../../assets/mark-transparent-light.svg" width="400" height="400" loading="lazy" decoding="async" alt="Transparent ptc_ mark for light backgrounds."><figcaption class="cap" style="color:#5E636E"><b style="color:#C43A0A">Clear //</b> on light</figcaption></figure>
-    </div>
-    <div class="wcag" data-wcag>
-      <div>
-        <div class="tabs" role="group" aria-label="World"><button type="button" data-w="studio" aria-pressed="true">Studio</button><button type="button" data-w="dawnbringer" aria-pressed="false">Dawnbringer</button><button type="button" data-w="openstrut" aria-pressed="false">OpenStrut</button></div>
-        <div class="tabs" role="group" aria-label="Theme"><button type="button" data-md="d" aria-pressed="true">Dark</button><button type="button" data-md="l" aria-pressed="false">Light</button></div>
-        <div class="wc" role="group" aria-label="Contrast pairs"></div>
-      </div>
-      <div class="wc-out" aria-live="polite"><strong>Praise The Code_</strong><span>Select a pair to preview it.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-label="Next project" style="padding:0">
-  <div class="wrap next"><a class="eye" style="margin:0" href="../../">Back to the overview</a><a class="big" href="../dawnbringer/">Next: Dawnbringer <span aria-hidden="true">&#8594;</span></a></div>
+<section class="ends" id="contact" aria-labelledby="h-c">
+  <h2 id="h-c">Write to us</h2>
+  <a class="mail dis" href="mailto:contato@praisetc.com">contato@praisetc.com</a>
+  <nav aria-label="Profiles"><a class="txl" href="https://www.linkedin.com/company/praisetc">LinkedIn</a><a class="txl" href="https://github.com/praisetcdev">GitHub</a><a class="txl" href="https://www.youtube.com/@praisetc">YouTube</a><a class="txl" href="https://bsky.app/profile/praisetc.bsky.social">Bluesky</a></nav>
 </section>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <span lang="pt-BR">PRAISE THE CODE, estúdio independente de software e jogos em São Paulo. CNPJ 58.830.051/0001-20. Visitas contadas sem cookies e sem guardar IP.</span>
-  <span class="co"><a href="mailto:contato@praisetc.com">contato@praisetc.com</a> · 23°33'S 46°38'W</span>
-</div></footer>
+<footer class="foot">
+  <p>PRAISE THE CODE, an independent software and games studio in São Paulo, Brazil. <span class="nb">CNPJ 58.830.051/0001-20.</span> Visits are counted without cookies, and IP addresses are not stored.</p>
+  <nav aria-label="Pages"><a href="../../">Home</a><a href="../dawnbringer/">Dawnbringer</a><a href="../openstrut/">OpenStrut</a><a href="../surto/">Surto</a><a href="../engineering/" aria-current="page">Studio</a></nav>
+</footer>
 </body>
 </html>

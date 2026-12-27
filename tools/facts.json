@@ -1,0 +1,27 @@
+{
+  "_": "Every fact about a Dawnbringer release lives here. Edit, then run: bun run facts. Set confirmed to true only with the published release in hand.",
+  "confirmed": false,
+  "text": {
+    "db.version": "0.9.0",
+    "db.platforms": "Windows, macOS and Linux",
+    "db.android": "Free test on Android",
+    "db.android.link": "Android test",
+    "db.languages": "14",
+    "db.landlords": "Nineteen",
+    "db.regions": "six",
+    "db.lastweek": "3",
+    "db.items": "105",
+    "db.families": "ten",
+    "db.sets": "Two, four or six",
+    "db.engine": "Godot 4.5"
+  },
+  "optional": {
+    "db.patreon": { "on": false, "text": "Full game on Patreon", "url": "https://www.patreon.com/dawnbringergame" }
+  },
+  "url": {
+    "db.site": "https://dawnbringergame.com/",
+    "db.download": "https://dawnbringergame.com/download/",
+    "db.android": "https://dawnbringergame.com/beta/",
+    "db.presskit": "https://dawnbringergame.com/presskit/"
+  }
+}
